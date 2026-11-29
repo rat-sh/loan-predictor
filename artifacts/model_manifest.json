@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0.0",
+  "generated_at_utc": "2026-11-29T12:12:56.185262+00:00",
+  "models_dir": "models",
+  "bank_count": 57,
+  "raw_features": [
+    "Gender",
+    "Married",
+    "Dependents",
+    "Education",
+    "Self_Employed",
+    "Property_Area",
+    "Loan_Purpose",
+    "ApplicantIncome",
+    "CoapplicantIncome",
+    "LoanAmount",
+    "Loan_Amount_Term",
+    "Credit_History"
+  ]
+}

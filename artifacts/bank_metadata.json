@@ -1,0 +1,859 @@
+{
+  "SBI": {
+    "bank_id": "SBI",
+    "display_name": "SBI",
+    "category": "public",
+    "identity": "India's largest public bank \u2014 serves all segments, all loan types",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "Agriculture",
+      "Business",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.75,
+    "is_retail": true
+  },
+  "Bank_of_Baroda": {
+    "bank_id": "Bank_of_Baroda",
+    "display_name": "Bank of Baroda",
+    "category": "public",
+    "identity": "Public bank \u2014 strong in retail, MSME, international",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "Business",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.676,
+    "is_retail": true
+  },
+  "Punjab_National_Bank": {
+    "bank_id": "Punjab_National_Bank",
+    "display_name": "Punjab National Bank",
+    "category": "public",
+    "identity": "Public bank \u2014 strong in home loans and retail banking",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "Agriculture",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.715,
+    "is_retail": true
+  },
+  "Bank_of_India": {
+    "bank_id": "Bank_of_India",
+    "display_name": "Bank of India",
+    "category": "public",
+    "identity": "Public bank \u2014 retail and trade finance focus",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "Trade",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.708,
+    "is_retail": true
+  },
+  "Canara_Bank": {
+    "bank_id": "Canara_Bank",
+    "display_name": "Canara Bank",
+    "category": "public",
+    "identity": "Public bank \u2014 strong retail, education and home loans",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "Gold",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.685,
+    "is_retail": true
+  },
+  "Union_Bank_of_India": {
+    "bank_id": "Union_Bank_of_India",
+    "display_name": "Union Bank of India",
+    "category": "public",
+    "identity": "Public bank \u2014 retail and MSME focus",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "MSME",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.696,
+    "is_retail": true
+  },
+  "Indian_Bank": {
+    "bank_id": "Indian_Bank",
+    "display_name": "Indian Bank",
+    "category": "public",
+    "identity": "Public bank \u2014 retail, education, MSME",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.692,
+    "is_retail": true
+  },
+  "Central_Bank_of_India": {
+    "bank_id": "Central_Bank_of_India",
+    "display_name": "Central Bank of India",
+    "category": "public",
+    "identity": "Public bank \u2014 general retail banking",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.708,
+    "is_retail": true
+  },
+  "Indian_Overseas_Bank": {
+    "bank_id": "Indian_Overseas_Bank",
+    "display_name": "Indian Overseas Bank",
+    "category": "public",
+    "identity": "Public bank \u2014 retail and NRI loans",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "Gold",
+      "NRI"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.687,
+    "is_retail": true
+  },
+  "UCO_Bank": {
+    "bank_id": "UCO_Bank",
+    "display_name": "UCO Bank",
+    "category": "public",
+    "identity": "Public bank \u2014 general retail banking, weaker profile",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.723,
+    "is_retail": true
+  },
+  "Bank_of_Maharashtra": {
+    "bank_id": "Bank_of_Maharashtra",
+    "display_name": "Bank of Maharashtra",
+    "category": "public",
+    "identity": "Public bank \u2014 Maharashtra-focused retail and MSME",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Vehicle",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.711,
+    "is_retail": true
+  },
+  "Punjab_and_Sind_Bank": {
+    "bank_id": "Punjab_and_Sind_Bank",
+    "display_name": "Punjab and Sind Bank",
+    "category": "public",
+    "identity": "Public bank \u2014 Punjab-focused retail banking",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Education",
+      "Agriculture",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.763,
+    "is_retail": true
+  },
+  "HDFC_Bank": {
+    "bank_id": "HDFC_Bank",
+    "display_name": "HDFC Bank",
+    "category": "private",
+    "identity": "Top private bank \u2014 premium retail, salaried professionals only",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.558,
+    "is_retail": true
+  },
+  "ICICI_Bank": {
+    "bank_id": "ICICI_Bank",
+    "display_name": "ICICI Bank",
+    "category": "private",
+    "identity": "Top private bank \u2014 retail and business, prefers urban graduates",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education",
+      "Business"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.566,
+    "is_retail": true
+  },
+  "Axis_Bank": {
+    "bank_id": "Axis_Bank",
+    "display_name": "Axis Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 retail focused, salaried urban professionals",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.652,
+    "is_retail": true
+  },
+  "Kotak_Mahindra_Bank": {
+    "bank_id": "Kotak_Mahindra_Bank",
+    "display_name": "Kotak Mahindra Bank",
+    "category": "private",
+    "identity": "Premium private bank \u2014 high income urban clients only",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.493,
+    "is_retail": true
+  },
+  "Yes_Bank": {
+    "bank_id": "Yes_Bank",
+    "display_name": "Yes Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 retail and SME, recovering from crisis",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Business"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.702,
+    "is_retail": true
+  },
+  "IndusInd_Bank": {
+    "bank_id": "IndusInd_Bank",
+    "display_name": "IndusInd Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 vehicle loans specialist, retail",
+    "supported_loan_types": [
+      "Personal",
+      "Vehicle",
+      "Home"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.628,
+    "is_retail": true
+  },
+  "IDFC_FIRST_Bank": {
+    "bank_id": "IDFC_FIRST_Bank",
+    "display_name": "IDFC FIRST Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 retail and consumer loans, inclusive",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.664,
+    "is_retail": true
+  },
+  "Federal_Bank": {
+    "bank_id": "Federal_Bank",
+    "display_name": "Federal Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 Kerala-focused, NRI and retail",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education",
+      "Gold",
+      "NRI"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.681,
+    "is_retail": true
+  },
+  "RBL_Bank": {
+    "bank_id": "RBL_Bank",
+    "display_name": "RBL Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 credit cards and personal loans focus",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.626,
+    "is_retail": true
+  },
+  "Bandhan_Bank": {
+    "bank_id": "Bandhan_Bank",
+    "display_name": "Bandhan Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 microfinance origin, rural and low income focus",
+    "supported_loan_types": [
+      "Personal",
+      "MSME",
+      "Agriculture",
+      "Gold",
+      "Micro"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.851,
+    "is_retail": true
+  },
+  "South_Indian_Bank": {
+    "bank_id": "South_Indian_Bank",
+    "display_name": "South Indian Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 South India retail and gold loans",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.723,
+    "is_retail": true
+  },
+  "Karnataka_Bank": {
+    "bank_id": "Karnataka_Bank",
+    "display_name": "Karnataka Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 Karnataka-focused retail banking",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education",
+      "Gold",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.689,
+    "is_retail": true
+  },
+  "City_Union_Bank": {
+    "bank_id": "City_Union_Bank",
+    "display_name": "City Union Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 Tamil Nadu SME and retail focus",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "MSME",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.69,
+    "is_retail": true
+  },
+  "Dhanlaxmi_Bank": {
+    "bank_id": "Dhanlaxmi_Bank",
+    "display_name": "Dhanlaxmi Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 Kerala small retail banking",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Gold",
+      "Vehicle"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.719,
+    "is_retail": true
+  },
+  "JK_Bank": {
+    "bank_id": "JK_Bank",
+    "display_name": "JK Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 J&K focused retail and government employees",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.711,
+    "is_retail": true
+  },
+  "Karur_Vysya_Bank": {
+    "bank_id": "Karur_Vysya_Bank",
+    "display_name": "Karur Vysya Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 Tamil Nadu textile and MSME focus",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "MSME",
+      "Gold"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.679,
+    "is_retail": true
+  },
+  "Tamilnad_Mercantile_Bank": {
+    "bank_id": "Tamilnad_Mercantile_Bank",
+    "display_name": "Tamilnad Mercantile Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 Tamil Nadu trade and retail focus",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "MSME",
+      "Gold",
+      "Education"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.75,
+    "is_retail": true
+  },
+  "Nainital_Bank": {
+    "bank_id": "Nainital_Bank",
+    "display_name": "Nainital Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 Uttarakhand small retail bank",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Gold",
+      "Education"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.841,
+    "is_retail": true
+  },
+  "CSB_Bank": {
+    "bank_id": "CSB_Bank",
+    "display_name": "CSB Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 Kerala gold and retail loans",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Gold",
+      "Vehicle",
+      "Education"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.709,
+    "is_retail": true
+  },
+  "DCB_Bank": {
+    "bank_id": "DCB_Bank",
+    "display_name": "DCB Bank",
+    "category": "private",
+    "identity": "Private bank \u2014 urban retail, housing finance",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "Education"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.67,
+    "is_retail": true
+  },
+  "Citibank_India": {
+    "bank_id": "Citibank_India",
+    "display_name": "Citibank India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 premium urban professionals, high income only",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.534,
+    "is_retail": true
+  },
+  "Standard_Chartered": {
+    "bank_id": "Standard_Chartered",
+    "display_name": "Standard Chartered",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 premium urban, salaried high earners",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.53,
+    "is_retail": true
+  },
+  "HSBC_India": {
+    "bank_id": "HSBC_India",
+    "display_name": "HSBC India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 premium NRI and high income retail",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle",
+      "NRI"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.517,
+    "is_retail": true
+  },
+  "Deutsche_Bank_India": {
+    "bank_id": "Deutsche_Bank_India",
+    "display_name": "Deutsche Bank India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 corporate and very high income only",
+    "supported_loan_types": [
+      "Personal",
+      "Home"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.515,
+    "is_retail": true
+  },
+  "DBS_Bank_India": {
+    "bank_id": "DBS_Bank_India",
+    "display_name": "DBS Bank India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 digital-first premium retail",
+    "supported_loan_types": [
+      "Personal",
+      "Home",
+      "Vehicle"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.531,
+    "is_retail": true
+  },
+  "Barclays_Bank_India": {
+    "bank_id": "Barclays_Bank_India",
+    "display_name": "Barclays Bank India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 premium retail, corporate finance",
+    "supported_loan_types": [
+      "Personal",
+      "Home"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.505,
+    "is_retail": true
+  },
+  "Bank_of_America_India": {
+    "bank_id": "Bank_of_America_India",
+    "display_name": "Bank of America India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 institutional and corporate only, no retail",
+    "supported_loan_types": [
+      "Business",
+      "HighBusiness"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.495,
+    "is_retail": false
+  },
+  "JP_Morgan_India": {
+    "bank_id": "JP_Morgan_India",
+    "display_name": "JP Morgan India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 pure institutional/corporate, no retail loans",
+    "supported_loan_types": [
+      "HighBusiness"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.455,
+    "is_retail": false
+  },
+  "BNP_Paribas_India": {
+    "bank_id": "BNP_Paribas_India",
+    "display_name": "BNP Paribas India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 corporate treasury and high net worth",
+    "supported_loan_types": [
+      "Business",
+      "HighBusiness"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.476,
+    "is_retail": true
+  },
+  "Societe_Generale_India": {
+    "bank_id": "Societe_Generale_India",
+    "display_name": "Societe Generale India",
+    "category": "foreign",
+    "identity": "Foreign bank \u2014 corporate, derivatives, no retail",
+    "supported_loan_types": [
+      "Business",
+      "HighBusiness"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.509,
+    "is_retail": false
+  },
+  "AU_Small_Finance_Bank": {
+    "bank_id": "AU_Small_Finance_Bank",
+    "display_name": "AU Small Finance Bank",
+    "category": "small",
+    "identity": "SFB \u2014 vehicle finance and MSME for underserved segments",
+    "supported_loan_types": [
+      "Vehicle",
+      "MSME",
+      "Personal",
+      "Agriculture"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.885,
+    "is_retail": true
+  },
+  "Equitas_Small_Finance": {
+    "bank_id": "Equitas_Small_Finance",
+    "display_name": "Equitas Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 microfinance, small business, low income segments",
+    "supported_loan_types": [
+      "Micro",
+      "MSME",
+      "Personal",
+      "Agriculture"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.857,
+    "is_retail": true
+  },
+  "Ujjivan_Small_Finance": {
+    "bank_id": "Ujjivan_Small_Finance",
+    "display_name": "Ujjivan Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 urban poor, microfinance, group lending",
+    "supported_loan_types": [
+      "Micro",
+      "Personal",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.842,
+    "is_retail": true
+  },
+  "Jana_Small_Finance": {
+    "bank_id": "Jana_Small_Finance",
+    "display_name": "Jana Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 inclusive banking for low income, microfinance",
+    "supported_loan_types": [
+      "Micro",
+      "Personal",
+      "MSME",
+      "Agriculture"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.847,
+    "is_retail": true
+  },
+  "ESAF_Small_Finance": {
+    "bank_id": "ESAF_Small_Finance",
+    "display_name": "ESAF Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 Kerala rural microfinance and self-help groups",
+    "supported_loan_types": [
+      "Micro",
+      "Agriculture",
+      "MSME",
+      "Personal"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.864,
+    "is_retail": true
+  },
+  "Suryoday_Small_Finance": {
+    "bank_id": "Suryoday_Small_Finance",
+    "display_name": "Suryoday Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 microfinance, joint liability groups",
+    "supported_loan_types": [
+      "Micro",
+      "Personal",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.827,
+    "is_retail": true
+  },
+  "Utkarsh_Small_Finance": {
+    "bank_id": "Utkarsh_Small_Finance",
+    "display_name": "Utkarsh Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 UP Bihar rural microfinance",
+    "supported_loan_types": [
+      "Micro",
+      "Agriculture",
+      "Personal",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.87,
+    "is_retail": true
+  },
+  "NE_Small_Finance": {
+    "bank_id": "NE_Small_Finance",
+    "display_name": "NE Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 Northeast India rural and tribal microfinance",
+    "supported_loan_types": [
+      "Micro",
+      "Agriculture",
+      "Personal"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.842,
+    "is_retail": true
+  },
+  "Fincare_Small_Finance": {
+    "bank_id": "Fincare_Small_Finance",
+    "display_name": "Fincare Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 rural women microfinance, self-help groups",
+    "supported_loan_types": [
+      "Micro",
+      "Agriculture",
+      "Personal",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.842,
+    "is_retail": true
+  },
+  "Capital_Small_Finance": {
+    "bank_id": "Capital_Small_Finance",
+    "display_name": "Capital Small Finance",
+    "category": "small",
+    "identity": "SFB \u2014 Punjab agriculture and MSME focus",
+    "supported_loan_types": [
+      "Agriculture",
+      "MSME",
+      "Personal",
+      "Vehicle"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.875,
+    "is_retail": true
+  },
+  "NABARD": {
+    "bank_id": "NABARD",
+    "display_name": "NABARD",
+    "category": "specialized",
+    "identity": "NABARD \u2014 Agriculture and rural development ONLY",
+    "supported_loan_types": [
+      "Agriculture",
+      "Rural",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.848,
+    "is_retail": true
+  },
+  "SIDBI": {
+    "bank_id": "SIDBI",
+    "display_name": "SIDBI",
+    "category": "specialized",
+    "identity": "SIDBI \u2014 Small industries and MSME ONLY, no retail",
+    "supported_loan_types": [
+      "MSME",
+      "Business",
+      "Micro"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.604,
+    "is_retail": false
+  },
+  "EXIM_Bank": {
+    "bank_id": "EXIM_Bank",
+    "display_name": "EXIM Bank",
+    "category": "specialized",
+    "identity": "EXIM Bank \u2014 Export-Import trade finance ONLY",
+    "supported_loan_types": [
+      "Trade",
+      "HighBusiness",
+      "Business"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.473,
+    "is_retail": true
+  },
+  "NHB": {
+    "bank_id": "NHB",
+    "display_name": "NHB",
+    "category": "specialized",
+    "identity": "NHB \u2014 Housing / Home loans ONLY, no other type",
+    "supported_loan_types": [
+      "Home"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.598,
+    "is_retail": true
+  },
+  "MUDRA_Bank": {
+    "bank_id": "MUDRA_Bank",
+    "display_name": "MUDRA Bank",
+    "category": "specialized",
+    "identity": "MUDRA \u2014 Micro business only (Shishu/Kishore/Tarun), self-employed",
+    "supported_loan_types": [
+      "Micro",
+      "MSME"
+    ],
+    "rows": 1000,
+    "historical_approval_rate": 0.804,
+    "is_retail": true
+  }
+}
