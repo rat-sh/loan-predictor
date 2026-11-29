@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LoanSathi — Apply</title>
+<title>LoanSathi — Safe Pre-Check Application</title>
 <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -11,8 +11,11 @@
   --paper:    #f5f0e8;
   --gold:     #c9a84c;
   --gold2:    #e8c96a;
-  --fog:      #8a8a8a;
-  --border:   rgba(255,255,255,.08);
+  --fog:      #aba59b;
+  --green:    #2ecc71;
+  --amber:    #f39c12;
+  --red:      #e74c3c;
+  --border:   rgba(255,255,255,.09);
   --input-bg: rgba(255,255,255,.04);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,7 +36,7 @@ body::before {
 nav {
   position: relative; z-index: 10;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 22px 60px;
+  padding: 20px 60px;
   border-bottom: 1px solid rgba(201,168,76,.15);
 }
 .nav-logo {
@@ -41,70 +44,122 @@ nav {
   font-size: 20px; font-weight: 700; color: var(--gold);
   letter-spacing: -1px; text-decoration: none;
 }
+.nav-right { display: flex; gap: 10px; align-items: center; }
+.nav-badge {
+  font-size: 11px; font-weight: 600; color: var(--green);
+  background: rgba(46,204,113,.1); border: 1px solid rgba(46,204,113,.3);
+  padding: 6px 12px; border-radius: 20px;
+}
 .nav-back {
   font-size: 13px; color: var(--fog); text-decoration: none;
-  border: 1px solid rgba(201,168,76,.3); padding: 8px 18px;
-  border-radius: 3px; transition: all .2s;
+  border: 1px solid rgba(201,168,76,.3); padding: 8px 16px;
+  border-radius: 4px; transition: all .2s;
 }
 .nav-back:hover { color: var(--ink); background: var(--gold); border-color: var(--gold); }
 
 /* LAYOUT */
 .page {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 0.92fr 1.08fr;
   min-height: calc(100vh - 65px);
   position: relative; z-index: 1;
 }
 
-/* LEFT — intro panel */
+/* LEFT — Live Citizen Readiness Panel */
 .left-panel {
-  padding: 70px 60px;
+  padding: 48px 52px;
   border-right: 1px solid var(--border);
   display: flex; flex-direction: column; justify-content: center;
-  background: radial-gradient(ellipse 80% 60% at 20% 40%, rgba(201,168,76,.07) 0%, transparent 70%);
+  background: radial-gradient(ellipse 80% 60% at 20% 35%, rgba(201,168,76,.08) 0%, transparent 70%);
 }
 .panel-tag {
-  display: inline-block;
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content;
   border: 1px solid rgba(201,168,76,.4); color: var(--gold);
-  font-size: 10px; font-weight: 700; letter-spacing: 3px;
-  text-transform: uppercase; padding: 5px 14px; border-radius: 2px;
-  margin-bottom: 28px; animation: fadeUp .5s ease both;
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 2px;
+  margin-bottom: 20px;
 }
 .panel-title {
   font-family: 'Clash Display', sans-serif;
-  font-size: clamp(2.4rem, 4vw, 3.8rem);
-  font-weight: 700; line-height: .95; letter-spacing: -2px;
-  margin-bottom: 20px; animation: fadeUp .5s .1s ease both;
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 700; line-height: 1.0; letter-spacing: -1.5px;
+  margin-bottom: 14px;
 }
 .panel-title .gold { color: var(--gold); }
 .panel-desc {
-  font-size: 15px; color: var(--fog); line-height: 1.7;
-  max-width: 380px; margin-bottom: 40px;
-  animation: fadeUp .5s .2s ease both;
+  font-size: 14px; color: var(--fog); line-height: 1.65;
+  max-width: 440px; margin-bottom: 26px;
 }
-.panel-steps { animation: fadeUp .5s .3s ease both; }
-.pstep {
-  display: flex; align-items: flex-start; gap: 16px;
-  margin-bottom: 20px;
+
+/* LIVE PREVIEW CARD */
+.live-card {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(201,168,76,.28);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 22px;
 }
-.pstep-num {
-  width: 28px; height: 28px; flex-shrink: 0;
-  border: 1px solid rgba(201,168,76,.4); color: var(--gold);
-  font-family: 'Clash Display', sans-serif; font-size: 11px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; border-radius: 2px;
-  margin-top: 2px;
+.live-head {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px;
 }
-.pstep-text h4 {
+.live-title {
   font-family: 'Clash Display', sans-serif;
-  font-size: 14px; font-weight: 600; margin-bottom: 3px;
+  font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold);
 }
-.pstep-text p { font-size: 12px; color: var(--fog); line-height: 1.5; }
+.live-status {
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+}
+.status-ok { background: rgba(46,204,113,.15); color: var(--green); }
+.status-mod { background: rgba(243,156,18,.15); color: var(--amber); }
+.status-high { background: rgba(231,76,60,.15); color: var(--red); }
+
+.live-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;
+}
+.live-stat .k { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--fog); margin-bottom: 4px; }
+.live-stat .v { font-family: 'Clash Display', sans-serif; font-size: 22px; font-weight: 700; color: var(--paper); }
+
+.foir-track { height: 8px; background: rgba(255,255,255,.08); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+.foir-fill { height: 100%; width: 30%; border-radius: 4px; transition: width .25s ease, background .25s ease; }
+.live-note { font-size: 12px; color: var(--fog); line-height: 1.5; }
+
+.shield-list { display: grid; gap: 10px; }
+.shield-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 12.5px; color: rgba(245,240,232,.8); line-height: 1.45;
+}
+.shield-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+  margin-top: 5px; flex-shrink: 0;
+}
 
 /* RIGHT — form */
 .right-panel {
-  padding: 50px 60px;
+  padding: 40px 52px;
   overflow-y: auto;
 }
+
+.preset-bar {
+  margin-bottom: 26px;
+  background: rgba(255,255,255,.025);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.preset-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.preset-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset-btn {
+  font-family: 'Cabinet Grotesk', sans-serif; font-size: 12px; font-weight: 600;
+  color: var(--paper); background: rgba(255,255,255,.05);
+  border: 1px solid var(--border); border-radius: 20px;
+  padding: 6px 13px; cursor: pointer; transition: all .15s;
+}
+.preset-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,.08); }
+
 .sec-title {
   font-family: 'Clash Display', sans-serif;
   font-size: 11px; font-weight: 700; letter-spacing: 2px;
@@ -112,7 +167,7 @@ nav {
   margin-bottom: 14px; padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
 }
-.form-section { margin-bottom: 32px; }
+.form-section { margin-bottom: 26px; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .field label {
@@ -141,52 +196,49 @@ nav {
   padding-right: 34px; cursor: pointer;
 }
 .field select option { background: #1a1a24; }
+.helper { font-size: 11px; color: var(--fog); margin-top: 5px; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.amt-chip {
+  font-size: 11px; font-weight: 600; color: var(--gold);
+  background: rgba(201,168,76,.08); border: 1px solid rgba(201,168,76,.28);
+  padding: 3px 9px; border-radius: 12px; cursor: pointer; transition: all .15s;
+}
+.amt-chip:hover { background: var(--gold); color: var(--ink); }
 
 /* SUBMIT BUTTONS */
-.btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
 .btn {
   font-family: 'Clash Display', sans-serif;
   font-size: 13px; font-weight: 700; letter-spacing: .5px;
   border: none; border-radius: 6px; cursor: pointer;
-  padding: 14px; transition: all .2s;
+  padding: 14px 18px; transition: all .2s;
 }
 .btn-one {
   background: transparent;
   border: 1px solid rgba(201,168,76,.5);
-  color: var(--gold);
+  color: var(--gold); white-space: nowrap;
 }
-.btn-one:hover { background: rgba(201,168,76,.1); }
+.btn-one:hover { background: rgba(201,168,76,.12); }
 .btn-all {
   background: var(--gold); color: var(--ink);
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; width: 100%; font-size: 14px;
 }
-.btn-all::before {
-  content: ''; position: absolute; inset: 0;
-  background: var(--gold2); transform: translateX(-100%);
-  transition: transform .3s ease;
-}
-.btn-all:hover::before { transform: translateX(0); }
-.btn-all span { position: relative; z-index: 1; }
+.btn-all:hover { background: var(--gold2); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(201,168,76,.22); }
 
-/* bank select row */
 .bank-select-row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 12px; }
 .bank-select-row .field { flex: 1; margin-bottom: 0; }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   nav { padding: 18px 24px; }
+  .nav-badge { display: none; }
   .page { grid-template-columns: 1fr; }
-  .left-panel { padding: 40px 24px; border-right: none; border-bottom: 1px solid var(--border); }
-  .right-panel { padding: 32px 24px; }
+  .left-panel { padding: 32px 24px; border-right: none; border-bottom: 1px solid var(--border); }
+  .right-panel { padding: 28px 24px; }
   .grid3 { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 500px) {
-  .grid2, .grid3 { grid-template-columns: 1fr; }
-  .btn-row { grid-template-columns: 1fr; }
-  .bank-select-row { flex-direction: column; }
+@media (max-width: 520px) {
+  .grid2, .grid3, .live-grid { grid-template-columns: 1fr; }
+  .bank-select-row { flex-direction: column; align-items: stretch; }
 }
 </style>
 </head>
@@ -194,151 +246,362 @@ nav {
 
 <nav>
   <a href="/" class="nav-logo">LoanSathi</a>
-  <a href="/" class="nav-back">← Home</a>
+  <div class="nav-right">
+    <span class="nav-badge">Zero CIBIL Hard Inquiry</span>
+    <a href="/api/docs" class="nav-back">API Docs</a>
+    <a href="/" class="nav-back">← Home</a>
+  </div>
 </nav>
 
 <div class="page">
 
-  <!-- LEFT PANEL -->
+  <!-- LEFT PANEL — LIVE CITIZEN READINESS CALCULATOR -->
   <div class="left-panel">
-    <div class="panel-tag">Loan Intelligence</div>
-    <h1 class="panel-title">Find your<br><span class="gold">best bank</span><br>instantly</h1>
-    <p class="panel-desc">One application. 57 banks. Our AI checks them all and tells you exactly where you'll get approved.</p>
-    <div class="panel-steps">
-      <div class="pstep">
-        <div class="pstep-num">01</div>
-        <div class="pstep-text">
-          <h4>Fill your details</h4>
-          <p>Income, loan amount, credit history — takes 2 minutes.</p>
+    <div class="panel-tag">Citizen Loan Shield</div>
+    <h1 class="panel-title">Check safely<br><span class="gold">before</span> you apply</h1>
+    <p class="panel-desc">Applying blindly across multiple banks hurts your CIBIL score. Preview your real EMI burden and match the right banks first.</p>
+
+    <div class="live-card">
+      <div class="live-head">
+        <div class="live-title">Live Affordability Preview</div>
+        <span class="live-status status-ok" id="liveFoirBadge">Healthy Burden</span>
+      </div>
+      <div class="live-grid">
+        <div class="live-stat">
+          <div class="k">Estimated New EMI</div>
+          <div class="v" id="liveEmi" style="color:var(--gold);">₹0</div>
+        </div>
+        <div class="live-stat">
+          <div class="k">Total FOIR (All EMIs)</div>
+          <div class="v" id="liveFoir">0%</div>
+        </div>
+        <div class="live-stat">
+          <div class="k">Safe Monthly EMI Cap (45%)</div>
+          <div class="v" id="liveSafeCap" style="font-size:18px;">₹0</div>
+        </div>
+        <div class="live-stat">
+          <div class="k">Est. Benchmark Rate</div>
+          <div class="v" id="liveRate" style="font-size:18px;">8.75%</div>
         </div>
       </div>
-      <div class="pstep">
-        <div class="pstep-num">02</div>
-        <div class="pstep-text">
-          <h4>Choose a bank or check all</h4>
-          <p>Pick one specific bank or run across all 57 at once.</p>
-        </div>
-      </div>
-      <div class="pstep">
-        <div class="pstep-num">03</div>
-        <div class="pstep-text">
-          <h4>See your results</h4>
-          <p>Get approval status, confidence score and eligibility rating.</p>
-        </div>
-      </div>
+      <div class="foir-track"><div class="foir-fill" id="foirBar"></div></div>
+      <div class="live-note" id="liveAdvice">Enter your income, existing EMIs, and loan amount to preview bank affordability rules.</div>
+    </div>
+
+    <div class="shield-list">
+      <div class="shield-item"><span class="shield-dot"></span><span><strong>No Phone, No PAN, No Spam:</strong> We never ask for contact details or sell leads to agents.</span></div>
+      <div class="shield-item"><span class="shield-dot"></span><span><strong>Zero CIBIL Impact:</strong> Pre-check 57 banks safely without triggering bureau hard inquiries.</span></div>
+      <div class="shield-item"><span class="shield-dot"></span><span><strong>Complete Terms &amp; Checklist:</strong> Learn hidden fees, RBI KFS rules, and required documents before visiting a branch.</span></div>
     </div>
   </div>
 
   <!-- RIGHT PANEL — FORM -->
   <div class="right-panel">
-    <form method="POST" action="/result/">
+    {% if errors %}
+    <div style="background:rgba(231,76,60,.12); border:1px solid rgba(231,76,60,.45); color:#ffb3ab; padding:14px 16px; border-radius:8px; margin-bottom:20px; font-size:13px;">
+      <strong style="display:block; margin-bottom:6px; color:#e74c3c;">Please fix the following inputs:</strong>
+      <ul style="padding-left:18px;">
+        {% for err in errors %}
+          <li>{{ err }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <!-- 1-CLICK CITIZEN PRESETS -->
+    <div class="preset-bar">
+      <div class="preset-label">Quick Try — Real Citizen Profiles (1-Click Fill)</div>
+      <div class="preset-btns">
+        <button type="button" class="preset-btn" onclick="applyPreset('salaried_home')">Salaried Home Buyer (₹15L)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('msme_owner')">MSME Shop Owner (₹6L)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('student_edu')">Student Education (₹10L)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('rural_agri')">Farmer / Rural Credit (₹3L)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('tight_cibil')">Overstretched / Low CIBIL</button>
+      </div>
+    </div>
+
+    <form method="POST" action="/result/" id="loanForm">
       {% csrf_token %}
 
       <div class="form-section">
-        <div class="sec-title">Personal Details</div>
+        <div class="sec-title">1. Personal &amp; Location Profile</div>
         <div class="grid3">
           <div class="field"><label>Gender</label>
-            <select name="gender">
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
+            <select name="gender" id="genderInput">
+              <option value="Male" {% if form_values.gender == "Male" %}selected{% endif %}>Male</option>
+              <option value="Female" {% if form_values.gender == "Female" %}selected{% endif %}>Female</option>
             </select>
           </div>
-          <div class="field"><label>Married</label>
-            <select name="married">
-              <option value="Yes">Yes</option>
-              <option value="No">No</option>
+          <div class="field"><label>Marital Status</label>
+            <select name="married" id="marriedInput">
+              <option value="Yes" {% if form_values.married == "Yes" %}selected{% endif %}>Married</option>
+              <option value="No" {% if form_values.married == "No" %}selected{% endif %}>Single / Unmarried</option>
             </select>
           </div>
           <div class="field"><label>Dependents</label>
-            <select name="dependents">
-              <option value="0">0</option><option value="1">1</option>
-              <option value="2">2</option><option value="3+">3+</option>
+            <select name="dependents" id="dependentsInput">
+              <option value="0" {% if form_values.dependents == "0" %}selected{% endif %}>0</option>
+              <option value="1" {% if form_values.dependents == "1" %}selected{% endif %}>1</option>
+              <option value="2" {% if form_values.dependents == "2" %}selected{% endif %}>2</option>
+              <option value="3+" {% if form_values.dependents == "3+" %}selected{% endif %}>3+</option>
             </select>
           </div>
           <div class="field"><label>Education</label>
-            <select name="education">
-              <option value="Graduate">Graduate</option>
-              <option value="Not Graduate">Not Graduate</option>
+            <select name="education" id="educationInput">
+              <option value="Graduate" {% if form_values.education == "Graduate" %}selected{% endif %}>Graduate</option>
+              <option value="Not Graduate" {% if form_values.education == "Not Graduate" %}selected{% endif %}>Not Graduate</option>
             </select>
           </div>
-          <div class="field"><label>Self Employed</label>
-            <select name="self_employed">
-              <option value="No">No</option>
-              <option value="Yes">Yes</option>
+          <div class="field"><label>Employment Type</label>
+            <select name="self_employed" id="selfEmployedInput">
+              <option value="No" {% if form_values.self_employed == "No" %}selected{% endif %}>Salaried</option>
+              <option value="Yes" {% if form_values.self_employed == "Yes" %}selected{% endif %}>Self Employed / Business</option>
             </select>
           </div>
-          <div class="field"><label>Property Area</label>
-            <select name="property_area">
-              <option value="Urban">Urban</option>
-              <option value="Semiurban">Semiurban</option>
-              <option value="Rural">Rural</option>
+          <div class="field"><label>Area / Location</label>
+            <select name="property_area" id="areaInput">
+              <option value="Urban" {% if form_values.property_area == "Urban" %}selected{% endif %}>Urban (Metro/City)</option>
+              <option value="Semiurban" {% if form_values.property_area == "Semiurban" %}selected{% endif %}>Semi-urban (Town)</option>
+              <option value="Rural" {% if form_values.property_area == "Rural" %}selected{% endif %}>Rural (Village)</option>
             </select>
           </div>
         </div>
       </div>
 
       <div class="form-section">
-        <div class="sec-title">Financial Details</div>
+        <div class="sec-title">2. Income, Existing EMIs &amp; Loan Requirement</div>
         <div class="grid2">
-          <div class="field"><label>Applicant Income (₹/month)</label>
-            <input type="number" name="applicant_income" placeholder="e.g. 50000">
+          <div class="field">
+            <label>Your Monthly Income (₹)</label>
+            <input type="number" id="appIncomeInput" name="applicant_income" required min="1" step="500" value="{{ form_values.applicant_income|default:'65000' }}" placeholder="e.g. 65000">
+            <div class="helper">Net take-home salary or monthly business surplus</div>
           </div>
-          <div class="field"><label>Co-applicant Income (₹)</label>
-            <input type="number" name="coapplicant_income" placeholder="e.g. 0">
+          <div class="field">
+            <label>Co-applicant Income (₹ / month)</label>
+            <input type="number" id="coIncomeInput" name="coapplicant_income" min="0" step="500" value="{{ form_values.coapplicant_income|default:'0' }}" placeholder="e.g. 0">
+            <div class="helper">Spouse or parent income (optional)</div>
           </div>
-          <div class="field"><label>Loan Amount (₹ thousands)</label>
-            <input type="number" name="loan_amount" placeholder="e.g. 150">
+          <div class="field">
+            <label>Existing Monthly EMIs (₹ / month)</label>
+            <input type="number" id="existingEmiInput" name="existing_monthly_emi" min="0" step="500" value="{{ form_values.existing_monthly_emi|default:'0' }}" placeholder="e.g. 0">
+            <div class="helper">Ongoing car, personal, or credit card EMIs</div>
           </div>
-          <div class="field"><label>Loan Term</label>
-            <select name="loan_term">
-              <option value="360">360 days — 30 years</option>
-              <option value="180">180 days — 15 years</option>
-              <option value="120">120 days — 10 years</option>
-              <option value="60">60 days — 5 years</option>
+          <div class="field">
+            <label>Loan Purpose</label>
+            <select name="loan_purpose" id="purposeInput">
+              {% for purpose in loan_purposes %}
+                <option value="{{ purpose }}" {% if form_values.loan_purpose == purpose %}selected{% endif %}>{{ purpose }}</option>
+              {% endfor %}
+            </select>
+            <div class="helper">Used for bank product-fit routing &amp; scheme match</div>
+          </div>
+
+          <div class="field" style="grid-column: span 2;">
+            <label>Loan Amount Needed (in ₹ Lakhs — e.g. 15 = ₹15,00,000)</label>
+            <input type="number" id="loanLakhsInput" name="loan_amount_lakhs" required min="0.1" step="0.1" value="{{ form_values.loan_amount_lakhs|default:'15' }}" placeholder="e.g. 15">
+            <input type="hidden" id="loanThousandsInput" name="loan_amount" value="{{ form_values.loan_amount|default:'1500' }}">
+            <div class="chip-row">
+              <button type="button" class="amt-chip" onclick="setLakhs(2)">₹2L</button>
+              <button type="button" class="amt-chip" onclick="setLakhs(5)">₹5L</button>
+              <button type="button" class="amt-chip" onclick="setLakhs(10)">₹10L</button>
+              <button type="button" class="amt-chip" onclick="setLakhs(15)">₹15L</button>
+              <button type="button" class="amt-chip" onclick="setLakhs(25)">₹25L</button>
+              <button type="button" class="amt-chip" onclick="setLakhs(50)">₹50L</button>
+            </div>
+            <div id="loanAmtHint" style="font-size:11.5px; color:var(--gold); margin-top:6px;"></div>
+          </div>
+
+          <div class="field">
+            <label>Repayment Tenure (Months / Years)</label>
+            <select name="loan_term" id="termInput">
+              <option value="360" {% if form_values.loan_term == "360" %}selected{% endif %}>30 years (360 months)</option>
+              <option value="240" {% if form_values.loan_term == "240" or not form_values.loan_term %}selected{% endif %}>20 years (240 months)</option>
+              <option value="180" {% if form_values.loan_term == "180" %}selected{% endif %}>15 years (180 months)</option>
+              <option value="120" {% if form_values.loan_term == "120" %}selected{% endif %}>10 years (120 months)</option>
+              <option value="60" {% if form_values.loan_term == "60" %}selected{% endif %}>5 years (60 months)</option>
+              <option value="36" {% if form_values.loan_term == "36" %}selected{% endif %}>3 years (36 months)</option>
+              <option value="12" {% if form_values.loan_term == "12" %}selected{% endif %}>1 year (12 months)</option>
             </select>
           </div>
-          <div class="field"><label>Credit History</label>
-            <select name="credit_history">
-              <option value="1.0">Good — Cleared debts</option>
-              <option value="0.0">Bad — Has dues</option>
+
+          <div class="field">
+            <label>Credit Score / CIBIL Band</label>
+            <select id="cibilBandSelect" onchange="applyCibilBand(this.value)">
+              <option value="760">750+ (Excellent Credit)</option>
+              <option value="720">700 – 749 (Good Credit)</option>
+              <option value="675">650 – 699 (Fair / Borderline)</option>
+              <option value="590">Below 650 (Past Delays / Low Score)</option>
+              <option value="unknown">First-Time Borrower / I Don't Know</option>
             </select>
+            <input type="hidden" id="cibilInput" name="cibil_score" value="{{ form_values.cibil_score|default:'760' }}">
+            <div class="helper" id="cibilHelper">750+ gets smoother approval &amp; better rates.</div>
           </div>
-          <div class="field"><label>Loan Purpose</label>
-            <select name="loan_purpose">
-              <option value="Home">Home</option>
-              <option value="Personal">Personal</option>
-              <option value="Education">Education</option>
-              <option value="Vehicle">Vehicle</option>
-              <option value="Business">Business</option>
-              <option value="Gold">Gold</option>
+
+          <div class="field" style="grid-column: span 2;">
+            <label>Repayment History Status</label>
+            <select id="creditHistorySelect" name="credit_history">
+              <option value="1.0" {% if form_values.credit_history != "0.0" %}selected{% endif %}>Good — Clean repayment record (No recent defaults / settled tags)</option>
+              <option value="0.0" {% if form_values.credit_history == "0.0" %}selected{% endif %}>Poor — Overdue / Settled account / Missed EMIs</option>
             </select>
+            <div class="helper">Note: An old loan marked "Settled" (not "Closed") is treated as negative by banks.</div>
           </div>
         </div>
       </div>
 
-      <div class="form-section">
-        <div class="sec-title">Check One Bank</div>
+      <div class="form-section" style="margin-bottom:0;">
+        <div class="sec-title">3. Run Safe Pre-Check</div>
+        <button class="btn btn-all" name="predict_all" value="1" style="margin-bottom:16px;">
+          Check All {{ bank_names|length }} Banks &amp; Get Top 3 Matches →
+        </button>
+
         <div class="bank-select-row">
           <div class="field">
-            <label>Select Bank</label>
+            <label>Or Check One Specific Bank</label>
             <select name="bank_name">
               {% for b in bank_names %}
-                <option value="{{ b }}">{{ b }}</option>
+                <option value="{{ b }}" {% if form_values.bank_name == b %}selected{% endif %}>{{ b }}</option>
               {% endfor %}
             </select>
           </div>
-          <button class="btn btn-one" name="predict_one" value="1">Check →</button>
+          <button class="btn btn-one" name="predict_one" value="1">Check Bank →</button>
         </div>
-
-        <div class="sec-title" style="margin-top:20px">Check All 57 Banks</div>
-        <button class="btn btn-all" name="predict_all" value="1" style="width:100%">
-          <span>Run Across All Banks</span>
-        </button>
       </div>
-
     </form>
   </div>
-
 </div>
+
+<script>
+const PURPOSE_RATES = {
+  Home: 8.75, Vehicle: 9.50, Education: 10.25, Gold: 9.75, Agriculture: 7.50,
+  Personal: 12.50, Business: 13.00, MSME: 11.50, Trade: 11.00, Micro: 18.00,
+  NRI: 9.25, Rural: 9.00, HighBusiness: 11.75
+};
+
+const appIncEl = document.getElementById('appIncomeInput');
+const coIncEl = document.getElementById('coIncomeInput');
+const exEmiEl = document.getElementById('existingEmiInput');
+const purposeEl = document.getElementById('purposeInput');
+const lakhsEl = document.getElementById('loanLakhsInput');
+const thousandsEl = document.getElementById('loanThousandsInput');
+const termEl = document.getElementById('termInput');
+const cibilEl = document.getElementById('cibilInput');
+const creditEl = document.getElementById('creditHistorySelect');
+const hintEl = document.getElementById('loanAmtHint');
+
+// Sync initial Lakhs if thousands was populated from server error state
+if (thousandsEl && lakhsEl && thousandsEl.value) {
+  const k = parseFloat(thousandsEl.value);
+  if (!isNaN(k) && k > 0) {
+    lakhsEl.value = (k / 100).toFixed(k % 100 === 0 ? 0 : 2);
+  }
+}
+
+function setLakhs(val) {
+  lakhsEl.value = val;
+  updatePreview();
+}
+
+function calcEmi(principalInr, annualRate, months) {
+  if (principalInr <= 0 || months <= 0) return 0;
+  const r = (annualRate / 100) / 12;
+  if (r <= 0) return principalInr / months;
+  const f = Math.pow(1 + r, months);
+  return (principalInr * r * f) / (f - 1);
+}
+
+function updatePreview() {
+  const lakhs = Math.max(0, parseFloat(lakhsEl.value) || 0);
+  const thousands = Math.round(lakhs * 100 * 100) / 100;
+  thousandsEl.value = thousands > 0 ? thousands : '';
+  const principalInr = lakhs * 100000;
+
+  if (principalInr >= 10000000) hintEl.textContent = `Exact Principal: ₹${(principalInr / 10000000).toFixed(2)} Crore (${thousands.toLocaleString('en-IN')}K)`;
+  else if (principalInr > 0) hintEl.textContent = `Exact Principal: ₹${principalInr.toLocaleString('en-IN')} (${thousands.toLocaleString('en-IN')}K)`;
+  else hintEl.textContent = '';
+
+  const totalInc = (parseFloat(appIncEl.value) || 0) + (parseFloat(coIncEl.value) || 0);
+  const exEmi = parseFloat(exEmiEl.value) || 0;
+  const months = parseInt(termEl.value, 10) || 240;
+  const rate = PURPOSE_RATES[purposeEl.value] || 10.5;
+  const newEmi = calcEmi(principalInr, rate, months);
+  const totalEmi = newEmi + exEmi;
+  const foirPct = totalInc > 0 ? (totalEmi / totalInc) * 100 : 100;
+  const safeCap = Math.max(0, 0.45 * totalInc - exEmi);
+
+  document.getElementById('liveEmi').textContent = '₹' + Math.round(newEmi).toLocaleString('en-IN');
+  document.getElementById('liveFoir').textContent = Math.min(999, foirPct).toFixed(1) + '%';
+  document.getElementById('liveSafeCap').textContent = '₹' + Math.round(safeCap).toLocaleString('en-IN');
+  document.getElementById('liveRate').textContent = rate.toFixed(2) + '%';
+
+  const badge = document.getElementById('liveFoirBadge');
+  const bar = document.getElementById('foirBar');
+  const advice = document.getElementById('liveAdvice');
+  bar.style.width = Math.min(100, Math.max(4, foirPct)) + '%';
+
+  if (foirPct <= 40) {
+    badge.textContent = 'Healthy Burden';
+    badge.className = 'live-status status-ok';
+    bar.style.background = 'var(--green)';
+    advice.textContent = 'Your total EMI-to-Income ratio sits comfortably within Indian bank underwriting limits (≤ 40%).';
+  } else if (foirPct <= 55) {
+    badge.textContent = 'Moderate / Tight';
+    badge.className = 'live-status status-mod';
+    bar.style.background = 'var(--amber)';
+    advice.textContent = 'Borderline debt burden (40–55%). Longer tenure or a co-applicant will boost approval odds.';
+  } else {
+    badge.textContent = 'High Risk (>55%)';
+    badge.className = 'live-status status-high';
+    bar.style.background = 'var(--red)';
+    advice.textContent = 'Most banks reject applications above 50% FOIR. Consider lowering the loan amount or extending tenure.';
+  }
+}
+
+[appIncEl, coIncEl, exEmiEl, purposeEl, lakhsEl, termEl].forEach(el => {
+  if (el) el.addEventListener('input', updatePreview);
+  if (el) el.addEventListener('change', updatePreview);
+});
+
+function applyCibilBand(val) {
+  const helper = document.getElementById('cibilHelper');
+  if (val === 'unknown') {
+    cibilEl.value = '';
+    creditEl.value = '0.0';
+    if (helper) helper.textContent = 'First-time borrowers lack credit history—we estimate conservatively and suggest starter options.';
+    return;
+  }
+  cibilEl.value = val;
+  creditEl.value = parseInt(val, 10) >= 650 ? '1.0' : '0.0';
+  if (helper) helper.textContent = parseInt(val, 10) >= 650 ? 'Clean credit band selected.' : 'Low score band—we will include a 90-day credit recovery plan.';
+}
+
+function applyPreset(name) {
+  const presets = {
+    salaried_home: { gender: 'Male', married: 'Yes', dependents: '1', education: 'Graduate', self: 'No', area: 'Urban', app: 75000, co: 20000, ex: 0, purpose: 'Home', lakhs: 15, term: '240', cibil: 765, ch: '1.0' },
+    msme_owner:    { gender: 'Male', married: 'Yes', dependents: '2', education: 'Graduate', self: 'Yes', area: 'Semiurban', app: 55000, co: 0, ex: 4000, purpose: 'MSME', lakhs: 6, term: '60', cibil: 720, ch: '1.0' },
+    student_edu:   { gender: 'Female', married: 'No', dependents: '0', education: 'Graduate', self: 'No', area: 'Urban', app: 30000, co: 45000, ex: 0, purpose: 'Education', lakhs: 10, term: '120', cibil: 740, ch: '1.0' },
+    rural_agri:    { gender: 'Male', married: 'Yes', dependents: '3+', education: 'Not Graduate', self: 'Yes', area: 'Rural', app: 28000, co: 10000, ex: 0, purpose: 'Agriculture', lakhs: 3, term: '60', cibil: 710, ch: '1.0' },
+    tight_cibil:   { gender: 'Male', married: 'No', dependents: '1', education: 'Graduate', self: 'No', area: 'Semiurban', app: 35000, co: 0, ex: 12000, purpose: 'Personal', lakhs: 8, term: '60', cibil: 590, ch: '0.0' },
+  };
+  const p = presets[name];
+  if (!p) return;
+  document.getElementById('genderInput').value = p.gender;
+  document.getElementById('marriedInput').value = p.married;
+  document.getElementById('dependentsInput').value = p.dependents;
+  document.getElementById('educationInput').value = p.education;
+  document.getElementById('selfEmployedInput').value = p.self;
+  document.getElementById('areaInput').value = p.area;
+  appIncEl.value = p.app;
+  coIncEl.value = p.co;
+  exEmiEl.value = p.ex;
+  purposeEl.value = p.purpose;
+  lakhsEl.value = p.lakhs;
+  termEl.value = p.term;
+  document.getElementById('cibilBandSelect').value = p.cibil >= 750 ? '760' : p.cibil >= 700 ? '720' : p.cibil >= 650 ? '675' : '590';
+  applyCibilBand(document.getElementById('cibilBandSelect').value);
+  updatePreview();
+}
+
+updatePreview();
+</script>
 </body>
 </html>

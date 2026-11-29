@@ -10,29 +10,38 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 import os
+import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
-
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-8#p2cm^!i2md6=#w6%!gb1tv4*un#dk9(e!9vr54hvh++m6f*u'
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-dev-only-change-me-in-production'
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
+_default_hosts = 'localhost,127.0.0.1,0.0.0.0,loan-predictor-drea.onrender.com'
 ALLOWED_HOSTS = [
-    'loan-predictor-drea.onrender.com'
+    h.strip()
+    for h in os.environ.get('ALLOWED_HOSTS', _default_hosts).split(',')
+    if h.strip()
 ]
 
+_default_csrf = (
+    'https://loan-predictor-drea.onrender.com,'
+    'http://127.0.0.1:8000,'
+    'http://localhost:8000'
+)
 CSRF_TRUSTED_ORIGINS = [
-    'https://loan-predictor-drea.onrender.com',
-    'http://127.0.0.1:8000',
-    'http://localhost:8000',
+    o.strip()
+    for o in os.environ.get('CSRF_TRUSTED_ORIGINS', _default_csrf).split(',')
+    if o.strip()
 ]
 
 SECURE_BROWSER_XSS_FILTER = True
@@ -49,6 +58,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'myapp',
 ]
 
 MIDDLEWARE = [
@@ -125,13 +135,49 @@ USE_TZ = True
 
 
 # Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.0/howto/static-files/
+# https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
-
-STATICFILES_DIRS=[
-    BASE_DIR / "static"
-]
-
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+_static_dir = BASE_DIR / 'static'
+STATICFILES_DIRS = [_static_dir] if _static_dir.exists() else []
+
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Structured Logging
+LOG_LEVEL = os.environ.get('LOG_LEVEL', 'INFO')
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'structured': {
+            'format': '%(asctime)s | %(levelname)s | %(name)s | %(message)s',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'structured',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': LOG_LEVEL,
+    },
+}
+
+# Ensure src/ is importable even without editable pip install
+_src_dir = str(BASE_DIR / 'src')
+if _src_dir not in sys.path:
+    sys.path.insert(0, _src_dir)
+

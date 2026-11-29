@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LoanSathi — Results</title>
+<title>LoanSathi — Citizen Underwriting Report</title>
 <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -14,9 +14,10 @@
   --paper:  #f5f0e8;
   --gold:   #c9a84c;
   --gold2:  #e8c96a;
-  --fog:    #8a8a8a;
+  --fog:    #aba59b;
   --green:  #2ecc71;
   --red:    #e74c3c;
+  --amber:  #f39c12;
   --card:   rgba(255,255,255,.04);
   --border: rgba(255,255,255,.08);
 }
@@ -36,7 +37,7 @@ body::before {
 nav {
   position: relative; z-index: 10;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 22px 60px;
+  padding: 20px 60px;
   border-bottom: 1px solid rgba(201,168,76,.15);
 }
 .nav-logo {
@@ -44,165 +45,294 @@ nav {
   font-size: 20px; font-weight: 700; color: var(--gold);
   letter-spacing: -1px; text-decoration: none;
 }
-.nav-actions { display: flex; gap: 10px; }
+.nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .nav-btn {
   font-size: 13px; color: var(--fog); text-decoration: none;
-  border: 1px solid rgba(201,168,76,.3); padding: 8px 18px;
-  border-radius: 3px; transition: all .2s; cursor: pointer;
+  border: 1px solid rgba(201,168,76,.3); padding: 8px 15px;
+  border-radius: 4px; transition: all .2s; cursor: pointer;
   font-family: 'Cabinet Grotesk', sans-serif; background: transparent;
 }
 .nav-btn:hover { color: var(--ink); background: var(--gold); border-color: var(--gold); }
-.nav-btn.primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.nav-btn.primary { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 600; }
 .nav-btn.primary:hover { background: var(--gold2); }
 
 /* PAGE */
-.page { position: relative; z-index: 1; max-width: 1300px; margin: 0 auto; padding: 50px 60px 80px; }
+.page { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 34px 60px 80px; }
 
-/* ── SINGLE BANK RESULT ── */
+/* CITIZEN SHIELD BANNER */
+.shield-banner {
+  background: linear-gradient(135deg, rgba(201,168,76,.12), rgba(46,204,113,.06));
+  border: 1px solid rgba(201,168,76,.35);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.shield-tag {
+  display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--green);
+  background: rgba(46,204,113,.12); border: 1px solid rgba(46,204,113,.3);
+  padding: 4px 10px; border-radius: 14px; margin-bottom: 8px;
+}
+.shield-banner h2 {
+  font-family: 'Clash Display', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 6px;
+}
+.shield-banner p { font-size: 14px; color: rgba(245,240,232,.85); max-width: 780px; line-height: 1.55; }
+
+/* TOP 3 SPOTLIGHT */
+.top3-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  margin-bottom: 26px;
+}
+.top-card {
+  background: rgba(46,204,113,.06);
+  border: 1px solid rgba(46,204,113,.28);
+  border-radius: 12px; padding: 20px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+}
+.top-rank { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); }
+.top-bank { font-family: 'Clash Display', sans-serif; font-size: 18px; font-weight: 700; }
+.top-prob { font-family: 'Clash Display', sans-serif; font-size: 28px; font-weight: 700; color: var(--gold); }
+.top-meta { font-size: 12px; color: var(--fog); display: flex; justify-content: space-between; align-items: center; }
+
+/* FINANCIAL STRIP */
+.fin-strip {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  margin-bottom: 26px;
+}
+.fin-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px;
+}
+.fin-card .k { font-size: 10px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--fog); margin-bottom: 5px; }
+.fin-card .v { font-family: 'Clash Display', sans-serif; font-size: 21px; font-weight: 700; color: var(--paper); }
+.fin-card .sub { font-size: 11px; color: var(--fog); margin-top: 3px; line-height: 1.35; }
+.foir-healthy { color: var(--green) !important; }
+.foir-moderate { color: var(--amber) !important; }
+.foir-high { color: var(--red) !important; }
+
+/* SINGLE BANK RESULT */
 .single-hero {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
-  margin-bottom: 60px; animation: fadeUp .5s ease both;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  margin-bottom: 28px;
 }
 .verdict-card {
-  border-radius: 16px; padding: 48px;
+  border-radius: 16px; padding: 36px;
   display: flex; flex-direction: column; justify-content: center;
 }
 .verdict-card.ok { background: rgba(46,204,113,.08); border: 1px solid rgba(46,204,113,.3); }
 .verdict-card.no { background: rgba(231,76,60,.08);  border: 1px solid rgba(231,76,60,.3); }
-.vc-tag { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--fog); margin-bottom: 12px; }
-.vc-bank { font-family: 'Clash Display', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 16px; }
-.vc-verdict { font-family: 'Clash Display', sans-serif; font-size: 4rem; font-weight: 700; line-height: 1; margin-bottom: 20px; }
+.vc-tag { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--fog); margin-bottom: 8px; }
+.vc-bank { font-family: 'Clash Display', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 8px; }
+.vc-verdict { font-family: 'Clash Display', sans-serif; font-size: 3.3rem; font-weight: 700; line-height: 1; margin-bottom: 16px; }
 .vc-verdict.ok { color: var(--green); }
 .vc-verdict.no { color: var(--red); }
-.vc-meta { display: flex; gap: 24px; }
+.vc-meta { display: flex; gap: 26px; flex-wrap: wrap; }
 .vc-stat .n { font-family: 'Clash Display', sans-serif; font-size: 22px; font-weight: 700; color: var(--gold); }
 .vc-stat .l { font-size: 11px; color: var(--fog); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
 
 .info-card {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: 16px; padding: 40px;
+  border-radius: 16px; padding: 28px;
 }
-.info-title { font-family: 'Clash Display', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 24px; color: var(--fog); }
-.info-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.info-title { font-family: 'Clash Display', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 14px; color: var(--gold); }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
 .info-row:last-child { border-bottom: none; }
-.info-row .k { font-size: 12px; color: var(--fog); letter-spacing: .5px; }
-.info-row .v { font-size: 14px; font-weight: 600; color: var(--paper); }
+.info-row .k { font-size: 12px; color: var(--fog); }
+.info-row .v { font-size: 13.5px; font-weight: 600; color: var(--paper); }
 
-/* ── ALL BANKS RESULT ── */
-/* Top stats row */
+/* STATS ROW */
 .stats-row {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-  margin-bottom: 40px; animation: fadeUp .4s ease both;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  margin-bottom: 26px;
 }
 .stat-card {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: 12px; padding: 28px 24px; text-align: center;
+  border-radius: 12px; padding: 22px 18px; text-align: center;
 }
-.stat-card .n { font-family: 'Clash Display', sans-serif; font-size: 42px; font-weight: 700; line-height: 1; }
+.stat-card .n { font-family: 'Clash Display', sans-serif; font-size: 38px; font-weight: 700; line-height: 1; }
 .stat-card .l { font-size: 11px; color: var(--fog); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; }
 .n.gold  { color: var(--gold); }
 .n.green { color: var(--green); }
 .n.red   { color: var(--red); }
 .n.white { color: var(--paper); }
-
-/* Eligibility score card */
 .score-card {
-  background: rgba(201,168,76,.06); border: 1px solid rgba(201,168,76,.2);
-  border-radius: 12px; padding: 28px 24px; text-align: center;
+  background: rgba(201,168,76,.06); border: 1px solid rgba(201,168,76,.22);
+  border-radius: 12px; padding: 22px 18px; text-align: center;
 }
-.score-card .n { font-family: 'Clash Display', sans-serif; font-size: 42px; font-weight: 700; line-height: 1; }
-.score-card .verdict { font-family: 'Clash Display', sans-serif; font-size: 14px; font-weight: 600; margin-top: 6px; }
-.score-card .l { font-size: 11px; color: var(--fog); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+.score-card .verdict { font-family: 'Clash Display', sans-serif; font-size: 13px; font-weight: 600; margin-top: 5px; }
 .verdict.excellent { color: var(--green); }
 .verdict.good      { color: var(--gold); }
 .verdict.poor      { color: var(--red); }
 
-/* Charts row */
+/* PANELS */
+.ai-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  margin-bottom: 26px;
+}
+.hub-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  margin-bottom: 30px;
+}
+.ai-panel {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px;
+}
+.ai-panel-title {
+  font-family: 'Clash Display', sans-serif; font-size: 15px; font-weight: 700;
+  color: var(--gold); margin-bottom: 5px;
+}
+.ai-panel-sub { font-size: 12px; color: var(--fog); margin-bottom: 16px; line-height: 1.45; }
+
+.driver-row { margin-bottom: 11px; }
+.driver-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+.driver-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.07); overflow: hidden; }
+.driver-fill-pos { height: 100%; background: var(--green); border-radius: 3px; }
+.driver-fill-neg { height: 100%; background: var(--red); border-radius: 3px; }
+
+.cf-item, .hub-item {
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 14px; margin-bottom: 10px; background: rgba(255,255,255,.02);
+}
+.cf-item:last-child, .hub-item:last-child { margin-bottom: 0; }
+.cf-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.cf-title, .hub-title { font-family: 'Clash Display', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--paper); }
+.cf-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px;
+  background: rgba(46,204,113,.15); color: var(--green); white-space: nowrap;
+}
+.cf-desc, .hub-desc { font-size: 12px; color: var(--fog); line-height: 1.5; }
+
+.doc-check {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.doc-check:last-child { border-bottom: none; }
+.doc-check input { margin-top: 3px; accent-color: var(--gold); cursor: pointer; }
+.doc-name { font-size: 13px; font-weight: 600; color: var(--paper); }
+.doc-why { font-size: 11.5px; color: var(--fog); line-height: 1.4; }
+
+/* Charts */
 .charts-row {
-  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
-  margin-bottom: 40px; animation: fadeUp .5s .1s ease both;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px;
+  margin-bottom: 30px;
 }
 .chart-card {
   background: var(--card); border: 1px solid var(--border);
-  border-radius: 12px; padding: 28px;
+  border-radius: 12px; padding: 24px;
 }
 .chart-card-title {
   font-size: 11px; font-weight: 700; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--fog); margin-bottom: 20px;
+  text-transform: uppercase; color: var(--fog); margin-bottom: 16px;
 }
 .chart-card canvas { max-height: 220px; }
 
-/* Table section */
-.table-section { animation: fadeUp .5s .2s ease both; }
+/* Table controls */
+.table-section { margin-bottom: 34px; }
 .table-top {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 16px; flex-wrap: wrap; gap: 12px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 14px; flex-wrap: wrap; gap: 14px;
 }
-.table-title { font-family: 'Clash Display', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+.table-title { font-family: 'Clash Display', sans-serif; font-size: 20px; font-weight: 700; }
+.controls-row {
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;
+}
+.search-box, .sort-select {
+  background: rgba(255,255,255,.04); border: 1px solid var(--border);
+  color: var(--paper); border-radius: 6px; padding: 8px 12px; font-size: 13px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+}
+.search-box { min-width: 220px; }
+.sort-select option { background: #1a1a24; }
 
-/* Filters */
-.filters { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
-.filter-group { display: flex; gap: 6px; }
-.filter-group-label { font-size: 10px; color: var(--fog); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.filters { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
 .fbtn {
   font-family: 'Clash Display', sans-serif;
   font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
-  padding: 5px 12px; border-radius: 20px;
+  padding: 5px 11px; border-radius: 20px;
   border: 1px solid var(--border); background: transparent;
   color: var(--fog); cursor: pointer; transition: all .15s;
 }
 .fbtn:hover { border-color: var(--gold); color: var(--gold); }
 .fbtn.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
 
-/* Table */
 .tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
 table { width: 100%; border-collapse: collapse; background: var(--card); }
 thead th {
   background: rgba(255,255,255,.03);
   font-family: 'Clash Display', sans-serif;
   font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--fog); padding: 14px 18px; text-align: left;
+  color: var(--fog); padding: 13px 15px; text-align: left;
   border-bottom: 1px solid var(--border);
 }
 tbody tr { border-bottom: 1px solid var(--border); transition: background .15s; }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: rgba(255,255,255,.03); }
-tbody td { padding: 13px 18px; font-size: 14px; color: rgba(245,240,232,.8); }
+tbody td { padding: 11px 15px; font-size: 13.5px; color: rgba(245,240,232,.85); }
 tbody td:first-child { font-weight: 600; color: var(--paper); }
+
 .pill {
   display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 12px; border-radius: 20px;
+  padding: 4px 10px; border-radius: 20px;
   font-size: 11px; font-weight: 700; font-family: 'Clash Display', sans-serif;
 }
 .pill::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .pill-ok { background: rgba(46,204,113,.12); color: var(--green); }
 .pill-no { background: rgba(231,76,60,.12);  color: var(--red); }
+.pill-na { background: rgba(255,255,255,.08); color: var(--fog); }
+
 .type-badge {
-  display: inline-block; padding: 3px 10px; border-radius: 3px;
+  display: inline-block; padding: 3px 9px; border-radius: 3px;
   font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
 }
-.type-public  { background: rgba(52,152,219,.15); color: #3498db; }
-.type-private { background: rgba(155,89,182,.15); color: #9b59b6; }
-.type-small   { background: rgba(46,204,113,.12); color: var(--green); }
-.type-foreign { background: rgba(201,168,76,.12); color: var(--gold); }
+.type-public      { background: rgba(52,152,219,.15); color: #3498db; }
+.type-private     { background: rgba(155,89,182,.15); color: #9b59b6; }
+.type-small       { background: rgba(46,204,113,.12); color: var(--green); }
+.type-foreign     { background: rgba(201,168,76,.12); color: var(--gold); }
+.type-specialized { background: rgba(243,156,18,.15); color: var(--amber); }
 
-/* confidence bar */
 .conf-bar-wrap { display: flex; align-items: center; gap: 8px; }
-.conf-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.conf-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; min-width: 60px; }
 .conf-bar-fill { height: 100%; border-radius: 2px; background: var(--gold); }
-.conf-num { font-size: 12px; color: var(--fog); min-width: 36px; }
+.conf-num { font-size: 12px; color: var(--paper); min-width: 42px; font-weight: 600; }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+.why-btn {
+  font-family: 'Clash Display', sans-serif; font-size: 11px; font-weight: 600;
+  color: var(--gold); background: rgba(201,168,76,.08);
+  border: 1px solid rgba(201,168,76,.35); border-radius: 4px;
+  padding: 5px 10px; cursor: pointer; transition: all .15s;
 }
-@media (max-width: 900px) {
+.why-btn:hover { background: var(--gold); color: var(--ink); }
+
+/* EXPLAIN MODAL */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.72);
+  display: none; align-items: center; justify-content: center;
+  z-index: 100; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: #12121a; border: 1px solid rgba(201,168,76,.35);
+  border-radius: 14px; max-width: 620px; width: 100%;
+  max-height: 85vh; overflow-y: auto; padding: 28px;
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.modal-close {
+  background: transparent; border: 1px solid var(--border); color: var(--fog);
+  padding: 4px 10px; border-radius: 4px; cursor: pointer;
+}
+.modal-close:hover { color: var(--paper); border-color: var(--gold); }
+
+@media (max-width: 1000px) {
   nav { padding: 18px 24px; }
-  .page { padding: 30px 24px 60px; }
-  .stats-row { grid-template-columns: 1fr 1fr; }
-  .charts-row { grid-template-columns: 1fr; }
-  .single-hero { grid-template-columns: 1fr; }
-  .vc-verdict { font-size: 3rem; }
+  .page { padding: 24px 20px 60px; }
+  .fin-strip, .stats-row, .top3-grid, .hub-grid { grid-template-columns: 1fr 1fr; }
+  .ai-grid, .charts-row, .single-hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .fin-strip, .stats-row, .top3-grid, .hub-grid { grid-template-columns: 1fr; }
+  .vc-verdict { font-size: 2.6rem; }
 }
 </style>
 </head>
@@ -211,130 +341,353 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
 <nav>
   <a href="/" class="nav-logo">LoanSathi</a>
   <div class="nav-actions">
-    <a href="/loan/" class="nav-btn">Try Again</a>
+    <a href="/loan/" class="nav-btn">Try Another Profile</a>
     {% if mode %}
-    <button class="nav-btn" onclick="downloadPDF()">Download PDF</button>
+    <button class="nav-btn" onclick="downloadPDF()">Download Citizen PDF</button>
+    <button class="nav-btn" onclick="downloadJSON()">Export JSON</button>
     {% endif %}
+    <a href="/api/docs" class="nav-btn">API Docs</a>
     <a href="/" class="nav-btn primary">Home</a>
   </div>
 </nav>
 
+{% if report_payload %}
+{{ report_payload|json_script:"report-data" }}
+{% endif %}
+
 <div class="page">
 
-<!-- ══════════════════════════════════════
-     OPTION A — SINGLE BANK RESULT
-════════════════════════════════════════ -->
-{% if mode == "single" and result_one %}
-
-<div class="single-hero">
-  <!-- Verdict -->
-  <div class="verdict-card {% if result_one.result == 'Approved' %}ok{% else %}no{% endif %}">
-    <div class="vc-tag">Prediction Result</div>
-    <div class="vc-bank">{{ result_one.bank }}</div>
-    <div class="vc-verdict {% if result_one.result == 'Approved' %}ok{% else %}no{% endif %}">
-      {% if result_one.result == "Approved" %}Approved{% else %}Rejected{% endif %}
-    </div>
-    <div class="vc-meta">
-      {% if result_one.confidence %}
-      <div class="vc-stat">
-        <div class="n">{{ result_one.confidence }}%</div>
-        <div class="l">Confidence</div>
-      </div>
-      {% endif %}
-      <div class="vc-stat">
-        <div class="n">{{ result_one.accuracy }}%</div>
-        <div class="l">Model Accuracy</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Application summary -->
-  <div class="info-card">
-    <div class="info-title">Your Application</div>
-    <div class="info-row"><span class="k">Gender</span><span class="v">{{ request.POST.gender }}</span></div>
-    <div class="info-row"><span class="k">Married</span><span class="v">{{ request.POST.married }}</span></div>
-    <div class="info-row"><span class="k">Education</span><span class="v">{{ request.POST.education }}</span></div>
-    <div class="info-row"><span class="k">Applicant Income</span><span class="v">₹{{ request.POST.applicant_income }}</span></div>
-    <div class="info-row"><span class="k">Loan Amount</span><span class="v">₹{{ request.POST.loan_amount }}K</span></div>
-    <div class="info-row"><span class="k">Credit History</span><span class="v">{% if request.POST.credit_history == "1.0" %}Good{% else %}Bad{% endif %}</span></div>
-    <div class="info-row"><span class="k">Loan Purpose</span><span class="v">{{ request.POST.loan_purpose }}</span></div>
-    <div class="info-row"><span class="k">Property Area</span><span class="v">{{ request.POST.property_area }}</span></div>
+{% if citizen_shield %}
+<div class="shield-banner">
+  <div>
+    <div class="shield-tag">Zero CIBIL Hard Inquiry · Safe Pre-Check · Private</div>
+    <h2>{{ citizen_shield.headline }}</h2>
+    <p>{{ citizen_shield.summary }}</p>
   </div>
 </div>
 
+<!-- QUICK SECTION NAVIGATION -->
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px;">
+  {% if mode == "all" and citizen_shield.top_picks %}
+  <a href="#top-picks" class="fbtn" style="text-decoration:none;">Top 3 Banks</a>
+  {% endif %}
+  <a href="#cost-tenure" class="fbtn" style="text-decoration:none;">EMI, Cash-in-Hand &amp; Tenure</a>
+  <a href="#why-outcome" class="fbtn" style="text-decoration:none;">Why &amp; How to Improve</a>
+  <a href="#terms-guide" class="fbtn" style="text-decoration:none;">Loan Terms Decoded</a>
+  <a href="#action-docs" class="fbtn" style="text-decoration:none;">Schemes, RBI Rights &amp; Docs</a>
+  {% if mode == "all" %}
+  <a href="#all-banks" class="fbtn" style="text-decoration:none;">All {{ total }} Banks</a>
+  {% endif %}
+</div>
 {% endif %}
 
+{% if mode == "all" and citizen_shield.top_picks %}
+<div class="top3-grid" id="top-picks">
+  {% for pick in citizen_shield.top_picks %}
+  <div class="top-card">
+    <div>
+      <div class="top-rank">Recommended Match #{{ forloop.counter }}</div>
+      <div class="top-bank">{{ pick.bank }}</div>
+    </div>
+    <div class="top-prob">{{ pick.approval_probability }}% <span style="font-size:12px; color:var(--fog); font-weight:400;">chance</span></div>
+    <div class="top-meta">
+      <span class="type-badge type-{{ pick.category }}">{{ pick.category }}</span>
+      <button class="why-btn" onclick="openExplainModal('{{ pick.bank_id }}')">Why This Bank?</button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
 
-<!-- ══════════════════════════════════════
-     OPTION B — ALL BANKS RESULT
-════════════════════════════════════════ -->
+{% if financial %}
+<!-- FINANCIAL & RBI KFS COST TRANSPARENCY STRIP -->
+<div class="fin-strip" id="cost-tenure">
+  <div class="fin-card">
+    <div class="k">Combined Monthly Income</div>
+    <div class="v">₹{{ financial.total_monthly_income|floatformat:0 }}</div>
+    <div class="sub">Applicant + Co-applicant</div>
+  </div>
+  <div class="fin-card">
+    <div class="k">New Loan Est. EMI</div>
+    <div class="v" style="color:var(--gold);">₹{{ financial.estimated_emi|floatformat:0 }}</div>
+    <div class="sub">Benchmark @ {{ financial.estimated_interest_rate_pct }}% p.a.</div>
+  </div>
+  <div class="fin-card">
+    <div class="k">All Monthly EMIs (Incl. Existing)</div>
+    <div class="v">₹{{ financial.total_monthly_emi|floatformat:0 }}</div>
+    <div class="sub">Existing EMIs: ₹{{ financial.existing_monthly_emi|floatformat:0 }}</div>
+  </div>
+  <div class="fin-card">
+    <div class="k">Monthly EMI Load (FOIR)</div>
+    <div class="v {% if financial.foir_status == 'Healthy' %}foir-healthy{% elif financial.foir_status == 'Moderate' %}foir-moderate{% else %}foir-high{% endif %}">
+      {{ financial.foir_pct }}%
+    </div>
+    <div class="sub">{{ financial.foir_status }} (Safe cap ≤ 45%)</div>
+  </div>
+  <div class="fin-card">
+    <div class="k">Est. Cash in Account (After Fees)</div>
+    <div class="v" style="font-size:17px;">₹{{ financial.net_disbursal_min|floatformat:0 }}–₹{{ financial.net_disbursal_max|floatformat:0 }}</div>
+    <div class="sub">Est. Processing Fee+GST: ₹{{ financial.processing_fee_min|floatformat:0 }}–₹{{ financial.processing_fee_max|floatformat:0 }}</div>
+  </div>
+</div>
+
+{% if financial.tenure_comparison %}
+<div class="ai-panel" style="margin-bottom:26px;">
+  <div class="ai-panel-title">Choose the Right Loan Tenure (Monthly EMI vs. Total Interest Paid)</div>
+  <div class="ai-panel-sub">Shorter tenures mean higher monthly EMIs, but save lakhs in total interest over the loan's life.</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tenure Option</th>
+          <th>Monthly EMI</th>
+          <th>Total Interest Payable</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in financial.tenure_comparison %}
+        <tr {% if t.is_selected %}style="background:rgba(201,168,76,.08);"{% endif %}>
+          <td>{{ t.years }} Years ({{ t.months }} months)</td>
+          <td style="font-weight:700; color:var(--gold);">₹{{ t.emi|floatformat:0 }}/mo</td>
+          <td>₹{{ t.total_interest|floatformat:0 }}</td>
+          <td>{% if t.is_selected %}<span class="pill pill-ok">Selected</span>{% else %}<span style="font-size:12px; color:var(--fog);">Alternative</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endif %}
+
+<!-- SINGLE BANK RESULT -->
+{% if mode == "single" and result_one %}
+<div class="single-hero">
+  <div class="verdict-card {% if result_one.verdict == 'Approved' %}ok{% else %}no{% endif %}">
+    <div class="vc-tag">Calibrated Prediction · {{ result_one.model_family|title }}</div>
+    <div class="vc-bank">{{ result_one.bank }}</div>
+    <div class="vc-verdict {% if result_one.verdict == 'Approved' %}ok{% else %}no{% endif %}">
+      {{ result_one.verdict }}
+    </div>
+    {% if not result_one.product_eligible %}
+    <div style="font-size:12.5px; color:var(--amber); margin-bottom:14px;">
+      Product Scope Note: {{ result_one.eligibility_note }}
+    </div>
+    {% endif %}
+    <div class="vc-meta">
+      <div class="vc-stat">
+        <div class="n">{{ result_one.approval_probability }}%</div>
+        <div class="l">Approval Probability</div>
+      </div>
+      <div class="vc-stat">
+        <div class="n">{{ result_one.roc_auc }}%</div>
+        <div class="l">Model ROC-AUC</div>
+      </div>
+      <div class="vc-stat">
+        <div class="n">{{ result_one.latency_ms }}ms</div>
+        <div class="l">Inference Time</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-title">Your Application Summary</div>
+    <div class="info-row"><span class="k">Loan Purpose</span><span class="v">{{ application.loan_purpose }}</span></div>
+    <div class="info-row"><span class="k">Loan Amount</span><span class="v">₹{{ application.loan_amount_lakhs }} Lakh (₹{{ application.loan_amount_thousands }}K)</span></div>
+    <div class="info-row"><span class="k">Tenure</span><span class="v">{{ application.loan_term_months }} months</span></div>
+    <div class="info-row"><span class="k">Applicant Income</span><span class="v">₹{{ application.applicant_income|floatformat:0 }}/mo</span></div>
+    <div class="info-row"><span class="k">Existing EMIs</span><span class="v">₹{{ application.existing_monthly_emi|floatformat:0 }}/mo</span></div>
+    <div class="info-row"><span class="k">Credit Profile</span><span class="v">{{ application.credit_history }}{% if application.cibil_score %} (CIBIL {{ application.cibil_score }}){% endif %}</span></div>
+    <div class="info-row"><span class="k">Employment / Area</span><span class="v">{% if application.self_employed == "Yes" %}Self Employed{% else %}Salaried{% endif %} · {{ application.property_area }}</span></div>
+  </div>
+</div>
+{% endif %}
+
+<!-- ALL BANKS STATS -->
 {% if mode == "all" %}
-
-<!-- hidden data for JS -->
-<span id="d" data-approved="{{ approved|length }}" data-total="{{ total }}" style="display:none"></span>
-
-<!-- STATS ROW -->
+<span id="d" data-approved="{{ approved|length }}" data-total="{{ total }}" data-score="{{ all_res.eligibility_score }}" style="display:none"></span>
 <div class="stats-row">
   <div class="stat-card score-card">
-    <div class="n gold" id="scoreNum">0</div>
-    <div class="verdict" id="scoreVerdict">—</div>
-    <div class="l">Eligibility Score</div>
+    <div class="n gold">{{ all_res.eligibility_score }}</div>
+    <div class="verdict {% if all_res.eligibility_score >= 70 %}excellent{% elif all_res.eligibility_score >= 40 %}good{% else %}poor{% endif %}">
+      {% if all_res.eligibility_score >= 70 %}Excellent{% elif all_res.eligibility_score >= 40 %}Good{% else %}Needs Improvement{% endif %}
+    </div>
+    <div class="l">Product-Eligible Score</div>
   </div>
   <div class="stat-card">
     <div class="n white">{{ total }}</div>
-    <div class="l">Banks Checked</div>
+    <div class="l">Product-Eligible ({{ total_all }} Total)</div>
   </div>
   <div class="stat-card">
     <div class="n green">{{ approved|length }}</div>
-    <div class="l">Approved</div>
+    <div class="l">Likely Approved</div>
   </div>
   <div class="stat-card">
     <div class="n red">{{ rejected|length }}</div>
-    <div class="l">Rejected</div>
+    <div class="l">Likely Rejected</div>
   </div>
 </div>
+{% endif %}
 
+<!-- WHY & HOW TO IMPROVE -->
+{% if explanation or counterfactuals %}
+<div class="ai-grid" id="why-outcome">
+  <div class="ai-panel">
+    <div class="ai-panel-title">
+      What Helped vs. What Hurt Your Application{% if explanation.bank %} ({{ explanation.bank }}){% endif %}
+    </div>
+    <div class="ai-panel-sub">Top factors pushing your bank approval odds up (+) or pulling them down (-).</div>
+    {% for f in explanation.all_factors %}
+      <div class="driver-row">
+        <div class="driver-top">
+          <span>{{ f.label }}</span>
+          <span style="font-weight:700; color:{% if f.direction == 'positive' %}var(--green){% else %}var(--red){% endif %};">
+            {% if f.direction == 'positive' %}Helped +{% else %}Hurt -{% endif %}{{ f.relative_pct }}%
+          </span>
+        </div>
+        <div class="driver-bar">
+          <div class="{% if f.direction == 'positive' %}driver-fill-pos{% else %}driver-fill-neg{% endif %}" style="width:{{ f.relative_pct }}%"></div>
+        </div>
+      </div>
+    {% empty %}
+      <div style="font-size:13px; color:var(--fog);">No strong negative risk driver detected.</div>
+    {% endfor %}
+  </div>
+
+  <div class="ai-panel">
+    <div class="ai-panel-title">Easy Ways to Increase Your Approval Chances</div>
+    <div class="ai-panel-sub">Realistic financial adjustments you can make before applying to unlock more banks.</div>
+    {% for cf in counterfactuals %}
+      <div class="cf-item">
+        <div class="cf-head">
+          <div class="cf-title">{{ cf.action }}</div>
+          <div class="cf-badge">
+            {% if cf.unlocked_banks > 0 %}+{{ cf.unlocked_banks }} banks{% endif %}
+            {% if cf.probability_gain_pct > 0 %} (+{{ cf.probability_gain_pct }}% prob){% endif %}
+          </div>
+        </div>
+        <div class="cf-desc">{{ cf.rationale }} · New EMI: ₹{{ cf.new_estimated_emi|floatformat:0 }} (FOIR {{ cf.new_foir_pct }}%).</div>
+      </div>
+    {% empty %}
+      <div style="font-size:13px; color:var(--green);">Your financial profile is already well-optimized across matching lenders.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- CITIZEN PROTECTION HUB -->
+{% if citizen_shield %}
+{% if citizen_shield.terms_and_conditions %}
+<div class="ai-panel" id="terms-guide" style="margin-bottom:26px;">
+  <div class="ai-panel-title" style="font-size:18px;">Loan Terms &amp; Conditions Decoded — Read Before Signing Anything</div>
+  <div class="ai-panel-sub">Real traps and RBI borrower protections explained in plain English so you walk into the bank fully prepared.</div>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:14px; margin-bottom:18px;">
+    {% for tc in citizen_shield.terms_and_conditions %}
+    <div class="hub-item" style="margin-bottom:0;">
+      <div class="hub-title" style="color:var(--gold); margin-bottom:5px;">{{ tc.clause }}</div>
+      <div class="hub-desc" style="color:var(--paper); margin-bottom:6px;">{{ tc.plain_meaning }}</div>
+      <div class="hub-desc" style="color:var(--amber);"><strong>Watch out:</strong> {{ tc.watch_out }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if citizen_shield.questions_for_manager %}
+  <div style="border-top:1px solid var(--border); padding-top:16px;">
+    <div class="hub-title" style="color:var(--green); margin-bottom:8px;">5 Smart Questions to Ask the Bank Officer Before Signing</div>
+    <ol style="padding-left:20px; display:grid; gap:6px; font-size:13px; color:rgba(245,240,232,.9);">
+      {% for q in citizen_shield.questions_for_manager %}
+        <li>{{ q }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="hub-grid" id="action-docs">
+  <div class="ai-panel">
+    <div class="ai-panel-title">Borrower Action Plan &amp; Schemes</div>
+    <div class="ai-panel-sub">Practical steps and government/inclusive credit options for your profile.</div>
+    {% for step in citizen_shield.action_steps %}
+      <div class="hub-item"><div class="hub-desc" style="color:var(--paper);">{{ step }}</div></div>
+    {% endfor %}
+    {% for s in citizen_shield.schemes %}
+      <div class="hub-item" style="border-color:rgba(201,168,76,.3);">
+        <div class="hub-title" style="color:var(--gold); margin-bottom:3px;">{{ s.name }}</div>
+        <div class="hub-desc">{{ s.fit }} <strong>Tip:</strong> {{ s.tip }}</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="ai-panel">
+    <div class="ai-panel-title">Your RBI Rights (Key Facts Statement)</div>
+    <div class="ai-panel-sub">Protections mandated by RBI for all retail &amp; MSME borrowers before signing.</div>
+    {% for r in citizen_shield.rbi_kfs_rights %}
+      <div class="hub-item">
+        <div class="hub-title" style="margin-bottom:3px;">{{ r.title }}</div>
+        <div class="hub-desc">{{ r.detail }}</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="ai-panel">
+    <div class="ai-panel-title">Branch-Ready Document Checklist</div>
+    <div class="ai-panel-sub">Verify these before visiting a branch to avoid silent KYC/income rejections.</div>
+    {% for d in citizen_shield.documents %}
+      <label class="doc-check">
+        <input type="checkbox">
+        <div>
+          <div class="doc-name">{{ d.item }}</div>
+          <div class="doc-why">{{ d.why }}</div>
+        </div>
+      </label>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if mode == "all" %}
 <!-- CHARTS ROW -->
 <div class="charts-row">
-
-  <!-- Donut chart -->
   <div class="chart-card">
-    <div class="chart-card-title">Approval Breakdown</div>
+    <div class="chart-card-title">Eligible Banks Breakdown</div>
     <canvas id="donutChart"></canvas>
   </div>
-
-  <!-- Bar chart — top 8 approved by confidence -->
   <div class="chart-card" style="grid-column: span 2">
-    <div class="chart-card-title">Top Approved Banks by Confidence</div>
+    <div class="chart-card-title">Top Approved Banks by Calibrated Probability</div>
     <canvas id="barChart"></canvas>
   </div>
-
 </div>
 
-<!-- FILTERS + TABLE -->
-<div class="table-section">
+<!-- ELIGIBLE BANKS TABLE -->
+<div class="table-section" id="all-banks">
   <div class="table-top">
-    <div class="table-title">All Banks</div>
+    <div class="table-title">All Product-Eligible Banks for {{ application.loan_purpose }} Loan ({{ total }})</div>
     <div class="filters">
-      <div>
-        <div class="filter-group-label">Result</div>
-        <div class="filter-group">
-          <button class="fbtn active" onclick="applyFilter(this)" data-result="all" data-type="all">All</button>
-          <button class="fbtn" onclick="applyFilter(this)" data-result="approved" data-type="all">Approved</button>
-          <button class="fbtn" onclick="applyFilter(this)" data-result="rejected" data-type="all">Rejected</button>
-        </div>
+      <div class="filter-group">
+        <button class="fbtn active" onclick="applyFilter(this)" data-result="all">All</button>
+        <button class="fbtn" onclick="applyFilter(this)" data-result="approved">Approved</button>
+        <button class="fbtn" onclick="applyFilter(this)" data-result="rejected">Rejected</button>
       </div>
-      <div>
-        <div class="filter-group-label">Bank Type</div>
-        <div class="filter-group">
-          <button class="fbtn type-btn active" onclick="applyTypeFilter(this)" data-type="all">All</button>
-          <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="public">Public</button>
-          <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="private">Private</button>
-          <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="small">Small Finance</button>
-          <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="foreign">Foreign</button>
-        </div>
+      <div class="filter-group">
+        <button class="fbtn type-btn active" onclick="applyTypeFilter(this)" data-type="all">All Types</button>
+        <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="public">Public</button>
+        <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="private">Private</button>
+        <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="small">Small Finance</button>
+        <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="foreign">Foreign</button>
+        <button class="fbtn type-btn" onclick="applyTypeFilter(this)" data-type="specialized">Specialized</button>
       </div>
     </div>
+  </div>
+
+  <div class="controls-row">
+    <input type="text" id="bankSearch" class="search-box" placeholder="Search bank name (e.g. SBI, HDFC, AU Small)...">
+    <select id="bankSort" class="sort-select" onchange="sortBankTable()">
+      <option value="prob_desc">Sort: Approval Probability (High → Low)</option>
+      <option value="auc_desc">Sort: Model ROC-AUC (High → Low)</option>
+      <option value="name_asc">Sort: Bank Name (A → Z)</option>
+    </select>
   </div>
 
   <div class="tbl-wrap">
@@ -342,39 +695,45 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
       <thead>
         <tr>
           <th>Bank</th>
-          <th>Type</th>
+          <th>Category</th>
           <th>Verdict</th>
-          <th>Confidence</th>
-          <th>Model Accuracy</th>
+          <th>Approval Probability</th>
+          <th>Model</th>
+          <th>ROC-AUC</th>
+          <th>Explain</th>
         </tr>
       </thead>
       <tbody id="bankTable">
         {% for r in approved %}
-        <tr data-status="approved" data-bank="{{ r.bank }}">
+        <tr data-status="approved" data-type="{{ r.category }}" data-name="{{ r.bank|lower }}" data-prob="{{ r.approval_probability }}" data-auc="{{ r.roc_auc }}">
           <td>{{ r.bank }}</td>
-          <td><span class="type-badge" data-bank="{{ r.bank }}">—</span></td>
+          <td><span class="type-badge type-{{ r.category }}">{{ r.category }}</span></td>
           <td><span class="pill pill-ok">Approved</span></td>
           <td>
             <div class="conf-bar-wrap">
-              <div class="conf-bar"><div class="conf-bar-fill" style="width:{% if r.confidence %}{{ r.confidence }}%{% else %}0%{% endif %}"></div></div>
-              <div class="conf-num">{% if r.confidence %}{{ r.confidence }}%{% else %}—{% endif %}</div>
+              <div class="conf-bar"><div class="conf-bar-fill" style="width:{{ r.approval_probability }}%; background:var(--green)"></div></div>
+              <div class="conf-num">{{ r.approval_probability }}%</div>
             </div>
           </td>
-          <td>{{ r.accuracy }}%</td>
+          <td style="font-size:12px; color:var(--fog);">{{ r.model_family }}</td>
+          <td>{{ r.roc_auc }}%</td>
+          <td><button class="why-btn" onclick="openExplainModal('{{ r.bank_id }}')">Why?</button></td>
         </tr>
         {% endfor %}
         {% for r in rejected %}
-        <tr data-status="rejected" data-bank="{{ r.bank }}">
+        <tr data-status="rejected" data-type="{{ r.category }}" data-name="{{ r.bank|lower }}" data-prob="{{ r.approval_probability }}" data-auc="{{ r.roc_auc }}">
           <td>{{ r.bank }}</td>
-          <td><span class="type-badge" data-bank="{{ r.bank }}">—</span></td>
+          <td><span class="type-badge type-{{ r.category }}">{{ r.category }}</span></td>
           <td><span class="pill pill-no">Rejected</span></td>
           <td>
             <div class="conf-bar-wrap">
-              <div class="conf-bar"><div class="conf-bar-fill" style="width:{% if r.confidence %}{{ r.confidence }}%{% else %}0%{% endif %}; background:var(--red)"></div></div>
-              <div class="conf-num">{% if r.confidence %}{{ r.confidence }}%{% else %}—{% endif %}</div>
+              <div class="conf-bar"><div class="conf-bar-fill" style="width:{{ r.approval_probability }}%; background:var(--red)"></div></div>
+              <div class="conf-num">{{ r.approval_probability }}%</div>
             </div>
           </td>
-          <td>{{ r.accuracy }}%</td>
+          <td style="font-size:12px; color:var(--fog);">{{ r.model_family }}</td>
+          <td>{{ r.roc_auc }}%</td>
+          <td><button class="why-btn" onclick="openExplainModal('{{ r.bank_id }}')">Why?</button></td>
         </tr>
         {% endfor %}
       </tbody>
@@ -382,73 +741,68 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
   </div>
 </div>
 
+{% if not_applicable %}
+<div class="table-section">
+  <div class="table-top">
+    <div class="table-title" style="color:var(--fog); font-size:16px;">
+      Outside Product Scope / Institutional Lenders ({{ not_applicable|length }} — excluded from Eligibility Score)
+    </div>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Institution</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Reason</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in not_applicable %}
+        <tr>
+          <td>{{ r.bank }}</td>
+          <td><span class="type-badge type-{{ r.category }}">{{ r.category }}</span></td>
+          <td><span class="pill pill-na">Not Applicable</span></td>
+          <td style="font-size:12px; color:var(--fog);">{{ r.eligibility_note }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endif %}
+
+{% endif %}
+
+<div style="margin-top:24px; padding:16px 20px; border:1px solid var(--border); border-radius:10px; background:rgba(255,255,255,.02); font-size:12px; color:var(--fog); line-height:1.6;">
+  <strong style="color:var(--paper);">Citizen Transparency Note:</strong> LoanSathi provides AI-assisted pre-screening estimates to help you prepare documents, understand loan terms, and avoid unnecessary CIBIL hard inquiries. Final loan sanction, interest rate, and tenure depend on your bank's official KYC, income verification, and credit bureau check.
+</div>
 </div><!-- /page -->
 
+<!-- PER-BANK EXPLAIN MODAL -->
+<div class="modal-backdrop" id="explainModal" onclick="if(event.target===this) closeExplainModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); font-weight:700;">Live Bank Explanation</div>
+        <h3 id="modalBankTitle" style="font-family:'Clash Display',sans-serif; font-size:22px; margin-top:4px;">Loading...</h3>
+      </div>
+      <button class="modal-close" onclick="closeExplainModal()">Close ✕</button>
+    </div>
+    <div id="modalBody" style="font-size:13.5px; color:var(--fog); line-height:1.6;">Fetching SHAP attribution...</div>
+  </div>
+</div>
+
 <script>
-// ── BANK TYPE MAP ──
-const bankTypes = {
-  'SBI':'public','Bank of Baroda':'public','Bank of India':'public',
-  'Bank of Maharashtra':'public','Canara Bank':'public','Central Bank of India':'public',
-  'Indian Bank':'public','Indian Overseas Bank':'public','Punjab National Bank':'public',
-  'Punjab and Sind Bank':'public','UCO Bank':'public','Union Bank of India':'public',
-  'NABARD':'public','NHB':'public','SIDBI':'public','EXIM Bank':'public',
-  'MUDRA Bank':'public','Nainital Bank':'public',
-  'HDFC Bank':'private','ICICI Bank':'private','Axis Bank':'private',
-  'Kotak Mahindra Bank':'private','IndusInd Bank':'private','Yes Bank':'private',
-  'IDFC FIRST Bank':'private','Federal Bank':'private','Bandhan Bank':'private',
-  'RBL Bank':'private','DCB Bank':'private','City Union Bank':'private',
-  'CSB Bank':'private','Dhanlaxmi Bank':'private','JK Bank':'private',
-  'Karnataka Bank':'private','Karur Vysya Bank':'private','South Indian Bank':'private',
-  'Tamilnad Mercantile Bank':'private',
-  'AU Small Finance Bank':'small','Equitas Small Finance':'small',
-  'ESAF Small Finance':'small','Fincare Small Finance':'small',
-  'Jana Small Finance':'small','NE Small Finance':'small',
-  'Suryoday Small Finance':'small','Ujjivan Small Finance':'small',
-  'Utkarsh Small Finance':'small','Capital Small Finance':'small',
-  'Citibank India':'foreign','HSBC India':'foreign','Deutsche Bank India':'foreign',
-  'Barclays Bank India':'foreign','BNP Paribas India':'foreign',
-  'DBS Bank India':'foreign','Societe Generale India':'foreign',
-  'Standard Chartered':'foreign','JP Morgan India':'foreign','Bank of America India':'foreign',
-};
+const reportScript = document.getElementById('report-data');
+const reportData = reportScript ? JSON.parse(reportScript.textContent) : null;
 
-const typeLabels = { public:'Public', private:'Private', small:'Small Finance', foreign:'Foreign' };
-const typeClasses = { public:'type-public', private:'type-private', small:'type-small', foreign:'type-foreign' };
-
-// ── POPULATE TYPE BADGES ──
-document.querySelectorAll('.type-badge').forEach(badge => {
-  const bank = badge.dataset.bank;
-  const type = bankTypes[bank] || 'private';
-  badge.textContent = typeLabels[type] || 'Private';
-  badge.className = 'type-badge ' + (typeClasses[type] || 'type-private');
-  const row = badge.closest('tr');
-  if (row) row.dataset.type = type;
-});
-
-// ── ELIGIBILITY SCORE ──
 const dataEl = document.getElementById('d');
 if (dataEl) {
-  const approvedCount = parseInt(dataEl.dataset.approved) || 0;
-  const totalCount    = parseInt(dataEl.dataset.total) || 0;
-  const pct = totalCount > 0 ? Math.round((approvedCount / totalCount) * 100) : 0;
+  const approvedCount = parseInt(dataEl.dataset.approved, 10) || 0;
+  const totalCount    = parseInt(dataEl.dataset.total, 10) || 0;
 
-  // animate number
-  const scoreNumEl = document.getElementById('scoreNum');
-  let cur = 0;
-  const t = setInterval(() => {
-    cur += 2; if (cur >= pct) { cur = pct; clearInterval(t); }
-    if (scoreNumEl) scoreNumEl.textContent = cur;
-  }, 18);
-
-  // verdict
-  const verdictEl = document.getElementById('scoreVerdict');
-  if (verdictEl) {
-    if (pct >= 70)      { verdictEl.textContent = 'Excellent'; verdictEl.className = 'verdict excellent'; }
-    else if (pct >= 40) { verdictEl.textContent = 'Good';      verdictEl.className = 'verdict good'; }
-    else                { verdictEl.textContent = 'Low';       verdictEl.className = 'verdict poor'; }
-  }
-
-  // ── DONUT CHART ──
   const donutCtx = document.getElementById('donutChart');
   if (donutCtx) {
     new Chart(donutCtx, {
@@ -456,7 +810,7 @@ if (dataEl) {
       data: {
         labels: ['Approved', 'Rejected'],
         datasets: [{
-          data: [approvedCount, totalCount - approvedCount],
+          data: [approvedCount, Math.max(0, totalCount - approvedCount)],
           backgroundColor: ['rgba(46,204,113,.8)', 'rgba(231,76,60,.75)'],
           borderColor: ['#2ecc71','#e74c3c'],
           borderWidth: 2, hoverOffset: 8,
@@ -472,23 +826,16 @@ if (dataEl) {
     });
   }
 
-  // ── BAR CHART — top approved by confidence ──
   const barCtx = document.getElementById('barChart');
-  if (barCtx) {
-    const rows = [...document.querySelectorAll('#bankTable tr[data-status="approved"]')]
-      .slice(0, 10)
-      .map(r => ({
-        name: r.querySelector('td').textContent.trim(),
-        conf: parseFloat(r.querySelector('.conf-num').textContent) || 0,
-      }));
-
+  if (barCtx && reportData && reportData.eligible_approved) {
+    const topRows = reportData.eligible_approved.slice(0, 10);
     new Chart(barCtx, {
       type: 'bar',
       data: {
-        labels: rows.map(r => r.name),
+        labels: topRows.map(r => r.bank),
         datasets: [{
-          label: 'Confidence %',
-          data: rows.map(r => r.conf),
+          label: 'Approval Probability %',
+          data: topRows.map(r => r.approval_probability),
           backgroundColor: 'rgba(201,168,76,.75)',
           borderColor: '#c9a84c',
           borderWidth: 1, borderRadius: 4,
@@ -498,11 +845,7 @@ if (dataEl) {
         responsive: true, indexAxis: 'y',
         plugins: { legend: { display: false } },
         scales: {
-          x: {
-            min: 50, max: 100,
-            grid: { color: 'rgba(255,255,255,.05)' },
-            ticks: { color: '#8a8a8a', callback: v => v + '%' }
-          },
+          x: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,.05)' }, ticks: { color: '#8a8a8a', callback: v => v + '%' } },
           y: { grid: { display: false }, ticks: { color: '#f5f0e8', font: { size: 11 } } }
         }
       }
@@ -510,9 +853,10 @@ if (dataEl) {
   }
 }
 
-// ── FILTERS ──
 let activeResult = 'all';
 let activeType   = 'all';
+const bankSearchEl = document.getElementById('bankSearch');
+if (bankSearchEl) bankSearchEl.addEventListener('input', runFilter);
 
 function applyFilter(btn) {
   document.querySelectorAll('.fbtn:not(.type-btn)').forEach(b => b.classList.remove('active'));
@@ -527,190 +871,180 @@ function applyTypeFilter(btn) {
   runFilter();
 }
 function runFilter() {
+  const query = (bankSearchEl ? bankSearchEl.value : '').trim().toLowerCase();
   document.querySelectorAll('#bankTable tr').forEach(row => {
     const matchResult = activeResult === 'all' || row.dataset.status === activeResult;
     const matchType   = activeType   === 'all' || row.dataset.type   === activeType;
-    row.style.display = (matchResult && matchType) ? '' : 'none';
+    const matchQuery  = !query || (row.dataset.name || '').includes(query);
+    row.style.display = (matchResult && matchType && matchQuery) ? '' : 'none';
   });
 }
 
-// ── PDF GENERATION ──
+function sortBankTable() {
+  const tbody = document.getElementById('bankTable');
+  const sortMode = document.getElementById('bankSort').value;
+  if (!tbody) return;
+  const rows = [...tbody.querySelectorAll('tr')];
+  rows.sort((a, b) => {
+    if (sortMode === 'name_asc') return a.dataset.name.localeCompare(b.dataset.name);
+    if (sortMode === 'auc_desc') return parseFloat(b.dataset.auc) - parseFloat(a.dataset.auc);
+    return parseFloat(b.dataset.prob) - parseFloat(a.dataset.prob);
+  });
+  rows.forEach(r => tbody.appendChild(r));
+}
+
+async function openExplainModal(bankId) {
+  const modal = document.getElementById('explainModal');
+  const titleEl = document.getElementById('modalBankTitle');
+  const bodyEl = document.getElementById('modalBody');
+  modal.classList.add('open');
+  titleEl.textContent = bankId.replace(/_/g, ' ');
+  bodyEl.innerHTML = 'Running SHAP explanation &amp; bank-specific counterfactuals...';
+
+  if (!reportData || !reportData.api_input) {
+    bodyEl.textContent = 'Input context unavailable.';
+    return;
+  }
+
+  try {
+    const resp = await fetch('/api/v1/explain', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...reportData.api_input, bank_name: bankId }),
+    });
+    const data = await resp.json();
+    titleEl.textContent = `${data.bank} — ${data.verdict} (${data.approval_probability}%)`;
+    const factors = (data.explanation && data.explanation.all_factors) || [];
+    const cfs = data.counterfactuals || [];
+
+    const factorsHtml = factors.map(f => `
+      <div class="driver-row">
+        <div class="driver-top">
+          <span style="color:var(--paper);">${f.label}</span>
+          <span style="font-weight:700; color:${f.direction === 'positive' ? 'var(--green)' : 'var(--red)'};">
+            ${f.direction === 'positive' ? '+' : ''}${f.relative_pct}% impact
+          </span>
+        </div>
+        <div class="driver-bar">
+          <div class="${f.direction === 'positive' ? 'driver-fill-pos' : 'driver-fill-neg'}" style="width:${f.relative_pct}%"></div>
+        </div>
+      </div>
+    `).join('');
+
+    const cfHtml = cfs.length
+      ? cfs.map(c => `<div class="cf-item"><div class="cf-head"><div class="cf-title">${c.action}</div><div class="cf-badge">+${c.probability_gain_pct}% prob</div></div><div class="cf-desc">${c.rationale}</div></div>`).join('')
+      : '<div style="color:var(--green); font-size:12.5px;">No additional adjustment needed for this bank.</div>';
+
+    bodyEl.innerHTML = `
+      <p style="margin-bottom:14px;">${data.identity || ''} · Model: <strong>${data.model_family}</strong> (ROC-AUC ${data.roc_auc}%)</p>
+      <div style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--gold); font-weight:700; margin-bottom:10px;">SHAP Feature Drivers</div>
+      ${factorsHtml || '<p>No strong divergence detected.</p>'}
+      <div style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:var(--gold); font-weight:700; margin:16px 0 8px;">What-If Adjustments for ${data.bank}</div>
+      ${cfHtml}
+    `;
+  } catch (err) {
+    bodyEl.textContent = 'Could not load explanation: ' + err;
+  }
+}
+
+function closeExplainModal() {
+  document.getElementById('explainModal').classList.remove('open');
+}
+
+function downloadJSON() {
+  if (!reportData) return;
+  const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'loansathi_citizen_report.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function downloadPDF() {
+  if (!reportData) return;
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const W = doc.internal.pageSize.getWidth();
-  const margin = 20;
+  const margin = 18;
   let y = 0;
 
-  // ── HEADER BAND ──
   doc.setFillColor(10, 10, 15);
-  doc.rect(0, 0, W, 40, 'F');
+  doc.rect(0, 0, W, 34, 'F');
   doc.setTextColor(201, 168, 76);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(22);
-  doc.text('LoanSathi', margin, 18);
+  doc.setFontSize(18);
+  doc.text('LoanSathi — Citizen Underwriting & KFS Report', margin, 16);
   doc.setFontSize(9);
-  doc.setTextColor(138, 138, 138);
-  doc.text('Loan Prediction Report', margin, 26);
+  doc.setTextColor(180, 180, 180);
   const today = new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
-  doc.text('Generated: ' + today, W - margin, 26, { align: 'right' });
-  y = 52;
+  doc.text('Zero CIBIL Hard Inquiry Pre-Check  |  Generated: ' + today, margin, 25);
+  y = 44;
 
-  // ── SINGLE BANK MODE ──
-  const mode = document.getElementById('d') ? 'all' : 'single';
+  const fin = reportData.financial_summary || {};
+  doc.setFillColor(24, 24, 34);
+  doc.rect(margin, y, W - margin*2, 24, 'F');
+  doc.setTextColor(201, 168, 76); doc.setFontSize(11);
+  doc.text(`Affordability: Est. EMI Rs ${Math.round(fin.estimated_emi || 0)} | Total FOIR ${fin.foir_pct || 0}% (${fin.foir_status || ''})`, margin + 6, y + 9);
+  doc.setTextColor(220, 220, 220); doc.setFontSize(8.5);
+  doc.text(`Est. Processing Fee (+GST): Rs ${Math.round(fin.processing_fee_min || 0)} - Rs ${Math.round(fin.processing_fee_max || 0)} | Total Interest: Rs ${Math.round(fin.total_interest || 0)}`, margin + 6, y + 17);
+  y += 32;
 
-  if (mode === 'single') {
-    const verdictEl  = document.querySelector('.vc-verdict');
-    const bankEl     = document.querySelector('.vc-bank');
-    const isApproved = verdictEl && verdictEl.classList.contains('ok');
-    const bankName   = bankEl ? bankEl.textContent.trim() : '—';
-    const verdict    = isApproved ? 'APPROVED' : 'REJECTED';
-
-    // verdict box
-    const boxColor = isApproved ? [26, 107, 60] : [120, 30, 20];
-    doc.setFillColor(...boxColor);
-    doc.roundedRect(margin, y, W - margin*2, 36, 3, 3, 'F');
-    doc.setTextColor(255, 255, 255);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.text(bankName.toUpperCase(), margin + 10, y + 13);
-    doc.setFontSize(18);
-    doc.text(verdict, margin + 10, y + 27);
-    y += 48;
-
-    // stats row
-    const confEl = document.querySelector('.vc-stat .n');
-    const accEl  = document.querySelectorAll('.vc-stat .n')[1];
-    const conf   = confEl ? confEl.textContent.trim() : '—';
-    const acc    = accEl  ? accEl.textContent.trim()  : '—';
-
-    doc.setFillColor(20, 20, 30);
-    doc.rect(margin, y, (W - margin*2)/2 - 4, 24, 'F');
-    doc.rect(margin + (W - margin*2)/2 + 4, y, (W - margin*2)/2 - 4, 24, 'F');
-    doc.setTextColor(201, 168, 76); doc.setFontSize(16); doc.setFont('helvetica','bold');
-    doc.text(conf, margin + (W - margin*2)/4, y + 11, { align: 'center' });
-    doc.text(acc,  margin + (W - margin*2)*3/4, y + 11, { align: 'center' });
-    doc.setTextColor(138,138,138); doc.setFontSize(8); doc.setFont('helvetica','normal');
-    doc.text('Confidence', margin + (W - margin*2)/4, y + 19, { align: 'center' });
-    doc.text('Model Accuracy', margin + (W - margin*2)*3/4, y + 19, { align: 'center' });
-    y += 34;
-
-    // application details table
-    y += 6;
-    doc.setTextColor(201,168,76); doc.setFont('helvetica','bold'); doc.setFontSize(10);
-    doc.text('APPLICATION DETAILS', margin, y); y += 6;
-
-    const rows = [];
-    document.querySelectorAll('.info-row').forEach(r => {
-      const k = r.querySelector('.k');
-      const v = r.querySelector('.v');
-      if (k && v) rows.push([k.textContent.trim(), v.textContent.trim()]);
-    });
-    doc.autoTable({
-      startY: y, margin: { left: margin, right: margin },
-      head: [['Field', 'Value']],
-      body: rows,
-      styles: { fontSize: 10, cellPadding: 4, textColor: [200,200,200], fillColor: [15,15,25], lineColor: [40,40,60], lineWidth: 0.3 },
-      headStyles: { fillColor: [30,30,50], textColor: [201,168,76], fontStyle: 'bold', fontSize: 9 },
-      alternateRowStyles: { fillColor: [20,20,32] },
-    });
-
-  } else {
-    // ── ALL BANKS MODE ──
-    const dataEl = document.getElementById('d');
-    const approved = parseInt(dataEl.dataset.approved) || 0;
-    const total    = parseInt(dataEl.dataset.total) || 0;
-    const rejected = total - approved;
-    const pct = total > 0 ? Math.round((approved / total) * 100) : 0;
-    const verdict = pct >= 70 ? 'Excellent' : pct >= 40 ? 'Good' : 'Low';
-
-    // score band
-    const scoreColor = pct >= 70 ? [26,107,60] : pct >= 40 ? [120,90,10] : [120,30,20];
-    doc.setFillColor(...scoreColor);
-    doc.rect(margin, y, W - margin*2, 30, 'F');
-    doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(24);
-    doc.text(pct + '', margin + 10, y + 16);
-    doc.setFontSize(10);
-    doc.text('/ 100  Eligibility Score', margin + 24, y + 16);
-    doc.setFontSize(9); doc.setTextColor(200,200,200);
-    doc.text(verdict + ' — ' + approved + ' of ' + total + ' banks approved', margin + 10, y + 25);
-    y += 40;
-
-    // stats row
-    const stats = [
-      ['Total Banks', total, [60,60,80]],
-      ['Approved',    approved, [26,107,60]],
-      ['Rejected',    rejected, [120,30,20]],
-    ];
-    const bw = (W - margin*2 - 8) / 3;
-    stats.forEach(([label, val, color], i) => {
-      const bx = margin + i * (bw + 4);
-      doc.setFillColor(...color); doc.rect(bx, y, bw, 22, 'F');
-      doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(16);
-      doc.text(String(val), bx + bw/2, y + 11, { align: 'center' });
-      doc.setFontSize(7); doc.setTextColor(200,200,200);
-      doc.text(label.toUpperCase(), bx + bw/2, y + 18, { align: 'center' });
-    });
+  if (reportData.mode === 'single') {
+    const r = reportData.result_one;
+    const isApproved = r.verdict === 'Approved';
+    doc.setFillColor(...(isApproved ? [26, 107, 60] : [130, 30, 20]));
+    doc.roundedRect(margin, y, W - margin*2, 24, 3, 3, 'F');
+    doc.setTextColor(255, 255, 255); doc.setFontSize(13);
+    doc.text(`${r.bank}: ${r.verdict.toUpperCase()} (${r.approval_probability}% | ROC-AUC ${r.roc_auc}%)`, margin + 8, y + 15);
     y += 32;
-
-    // collect table rows
-    const tableRows = [];
-    document.querySelectorAll('#bankTable tr:not([style*="none"])').forEach(row => {
-      const cells = row.querySelectorAll('td');
-      if (cells.length < 5) return;
-      const bank    = cells[0].textContent.trim();
-      const type    = cells[1].textContent.trim();
-      const verdict = cells[2].textContent.trim();
-      const conf    = cells[3].querySelector('.conf-num') ? cells[3].querySelector('.conf-num').textContent.trim() : '—';
-      const acc     = cells[4].textContent.trim();
-      tableRows.push([bank, type, verdict, conf, acc]);
-    });
-
-    // split into approved/rejected
-    const approvedRows = tableRows.filter(r => r[2] === 'Approved');
-    const rejectedRows = tableRows.filter(r => r[2] === 'Rejected');
-
-    if (approvedRows.length > 0) {
-      doc.setTextColor(201,168,76); doc.setFont('helvetica','bold'); doc.setFontSize(10);
-      doc.text('APPROVED BANKS (' + approvedRows.length + ')', margin, y); y += 4;
+  } else {
+    const shield = reportData.citizen_shield || {};
+    const topPicks = (shield.top_picks || []).map((p, idx) => [`#${idx+1}`, p.bank, p.category, p.approval_probability + '%', p.roc_auc + '%']);
+    if (topPicks.length > 0) {
+      doc.setTextColor(201, 168, 76); doc.setFontSize(10);
+      doc.text('TOP RECOMMENDED BANKS (APPLY TO AT MOST 2-3 TO PROTECT CIBIL)', margin, y); y += 4;
       doc.autoTable({
         startY: y, margin: { left: margin, right: margin },
-        head: [['Bank', 'Type', 'Confidence', 'Accuracy']],
-        body: approvedRows.map(r => [r[0], r[1], r[3], r[4]]),
-        styles: { fontSize: 9, cellPadding: 3, textColor: [200,200,200], fillColor: [15,15,25], lineColor: [40,40,60], lineWidth: 0.3 },
-        headStyles: { fillColor: [26,107,60], textColor: [255,255,255], fontStyle: 'bold', fontSize: 8 },
-        alternateRowStyles: { fillColor: [20,20,32] },
+        head: [['Rank', 'Bank', 'Category', 'Approval Prob', 'ROC-AUC']],
+        body: topPicks,
+        styles: { fontSize: 8.5, cellPadding: 2.5 },
+        headStyles: { fillColor: [201, 168, 76], textColor: [10, 10, 15] },
       });
       y = doc.lastAutoTable.finalY + 8;
     }
 
-    if (rejectedRows.length > 0) {
-      if (y > 230) { doc.addPage(); y = 20; }
-      doc.setTextColor(231,76,60); doc.setFont('helvetica','bold'); doc.setFontSize(10);
-      doc.text('REJECTED BANKS (' + rejectedRows.length + ')', margin, y); y += 4;
+    const approvedRows = (reportData.eligible_approved || []).map(r => [r.bank, r.category, r.approval_probability + '%', r.roc_auc + '%']);
+    if (approvedRows.length > 0) {
+      doc.setTextColor(26, 107, 60); doc.setFontSize(10);
+      doc.text(`ALL APPROVED ELIGIBLE BANKS (${approvedRows.length})`, margin, y); y += 4;
       doc.autoTable({
         startY: y, margin: { left: margin, right: margin },
-        head: [['Bank', 'Type', 'Confidence', 'Accuracy']],
-        body: rejectedRows.map(r => [r[0], r[1], r[3], r[4]]),
-        styles: { fontSize: 9, cellPadding: 3, textColor: [200,200,200], fillColor: [15,15,25], lineColor: [40,40,60], lineWidth: 0.3 },
-        headStyles: { fillColor: [120,30,20], textColor: [255,255,255], fontStyle: 'bold', fontSize: 8 },
-        alternateRowStyles: { fillColor: [20,20,32] },
+        head: [['Bank', 'Category', 'Approval Prob', 'ROC-AUC']],
+        body: approvedRows,
+        styles: { fontSize: 8, cellPadding: 2.2 },
+        headStyles: { fillColor: [26, 107, 60] },
+      });
+      y = doc.lastAutoTable.finalY + 8;
+    }
+
+    const rejectedRows = (reportData.eligible_rejected || []).map(r => [r.bank, r.category, r.approval_probability + '%', r.roc_auc + '%']);
+    if (rejectedRows.length > 0) {
+      if (y > 235) { doc.addPage(); y = 20; }
+      doc.setTextColor(130, 30, 20); doc.setFontSize(10);
+      doc.text(`REJECTED ELIGIBLE BANKS (${rejectedRows.length})`, margin, y); y += 4;
+      doc.autoTable({
+        startY: y, margin: { left: margin, right: margin },
+        head: [['Bank', 'Category', 'Approval Prob', 'ROC-AUC']],
+        body: rejectedRows,
+        styles: { fontSize: 8, cellPadding: 2.2 },
+        headStyles: { fillColor: [130, 30, 20] },
       });
     }
   }
 
-  // ── FOOTER ──
-  const pages = doc.internal.getNumberOfPages();
-  for (let i = 1; i <= pages; i++) {
-    doc.setPage(i);
-    doc.setFillColor(10,10,15);
-    doc.rect(0, 287, W, 10, 'F');
-    doc.setTextColor(138,138,138); doc.setFontSize(7); doc.setFont('helvetica','normal');
-    doc.text('LoanSathi Loan Predictor — Powered by ML', margin, 293);
-    doc.text('Page ' + i + ' of ' + pages, W - margin, 293, { align: 'right' });
-  }
-
-  doc.save('loansathi_loan_report.pdf');
+  doc.save('loansathi_citizen_report.pdf');
 }
 </script>
 </body>
