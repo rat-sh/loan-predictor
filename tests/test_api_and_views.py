@@ -101,11 +101,11 @@ def test_web_views_and_validation(mock_registry: ModelRegistry) -> None:
                 "self_employed": "No",
                 "property_area": "Urban",
                 "loan_purpose": "Home",
-                "applicant_income": "75000",
+                "applicant_income": "75,000",
                 "coapplicant_income": "0",
-                "existing_monthly_emi": "5000",
+                "existing_monthly_emi": "5,000",
                 "loan_amount": "",
-                "loan_amount_lakhs": "12",
+                "loan_amount_inr": "12,00,000",
                 "loan_term": "240",
                 "credit_history": "1.0",
                 "cibil_score": "770",
@@ -120,6 +120,7 @@ def test_web_views_and_validation(mock_registry: ModelRegistry) -> None:
         assert "Key Facts Statement" in html
         assert "Loan Terms &amp; Conditions Decoded" in html
         assert "5 Smart Questions to Ask the Bank Officer" in html
+        assert "75,000" in html
 
 
 @pytest.mark.django_db

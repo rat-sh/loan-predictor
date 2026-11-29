@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 
 
 def _parse_float(raw: str | None, field_label: str, default: float | None = None) -> float:
-    text = (raw or "").strip()
+    text = (raw or "").replace(",", "").strip()
     if text == "":
         if default is not None:
             return default
@@ -27,7 +27,7 @@ def _parse_float(raw: str | None, field_label: str, default: float | None = None
 
 
 def _parse_optional_int(raw: str | None) -> int | None:
-    text = (raw or "").strip()
+    text = (raw or "").replace(",", "").strip()
     if text == "":
         return None
     return int(float(text))
@@ -52,11 +52,11 @@ def _build_form_context(
             "self_employed": "No",
             "property_area": "Urban",
             "loan_purpose": "Home",
-            "applicant_income": "65000",
-            "coapplicant_income": "0",
-            "existing_monthly_emi": "0",
-            "loan_amount": "1500",
-            "loan_amount_lakhs": "15",
+            "applicant_income": "",
+            "coapplicant_income": "",
+            "existing_monthly_emi": "",
+            "loan_amount": "",
+            "loan_amount_inr": "",
             "loan_term": "240",
             "credit_history": "1.0",
             "cibil_score": "760",
@@ -108,8 +108,11 @@ def loan_result(request: HttpRequest) -> HttpResponse:
         applicant_income = _parse_float(post.get("applicant_income"), "Applicant Income")
         coapplicant_income = _parse_float(post.get("coapplicant_income"), "Co-applicant Income", default=0.0)
         existing_monthly_emi = _parse_float(post.get("existing_monthly_emi"), "Existing Monthly EMIs", default=0.0)
-        raw_lakhs = (post.get("loan_amount_lakhs") or "").strip()
-        if raw_lakhs and not (post.get("loan_amount") or "").strip():
+        raw_inr = (post.get("loan_amount_inr") or "").replace(",", "").strip()
+        raw_lakhs = (post.get("loan_amount_lakhs") or "").replace(",", "").strip()
+        if raw_inr:
+            loan_amount = float(raw_inr) / 1000.0
+        elif raw_lakhs and not (post.get("loan_amount") or "").strip():
             loan_amount = float(raw_lakhs) * 100.0
         else:
             loan_amount = _parse_float(post.get("loan_amount"), "Loan Amount")
@@ -165,6 +168,7 @@ def loan_result(request: HttpRequest) -> HttpResponse:
         "coapplicant_income": payload.coapplicant_income,
         "existing_monthly_emi": payload.existing_monthly_emi,
         "loan_amount_thousands": payload.loan_amount_thousands,
+        "loan_amount_inr": round(payload.loan_amount_thousands * 1000.0),
         "loan_amount_lakhs": round(payload.loan_amount_thousands / 100.0, 2),
         "loan_term_months": payload.loan_term_months,
         "credit_history": "Good (1.0)" if payload.credit_history == 1.0 else "Poor (0.0)",

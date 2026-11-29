@@ -1,3 +1,4 @@
+{% load indian_format %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -404,18 +405,18 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
 <div class="fin-strip" id="cost-tenure">
   <div class="fin-card">
     <div class="k">Combined Monthly Income</div>
-    <div class="v">₹{{ financial.total_monthly_income|floatformat:0 }}</div>
+    <div class="v">₹{{ financial.total_monthly_income|inr }}</div>
     <div class="sub">Applicant + Co-applicant</div>
   </div>
   <div class="fin-card">
     <div class="k">New Loan Est. EMI</div>
-    <div class="v" style="color:var(--gold);">₹{{ financial.estimated_emi|floatformat:0 }}</div>
+    <div class="v" style="color:var(--gold);">₹{{ financial.estimated_emi|inr }}</div>
     <div class="sub">Benchmark @ {{ financial.estimated_interest_rate_pct }}% p.a.</div>
   </div>
   <div class="fin-card">
     <div class="k">All Monthly EMIs (Incl. Existing)</div>
-    <div class="v">₹{{ financial.total_monthly_emi|floatformat:0 }}</div>
-    <div class="sub">Existing EMIs: ₹{{ financial.existing_monthly_emi|floatformat:0 }}</div>
+    <div class="v">₹{{ financial.total_monthly_emi|inr }}</div>
+    <div class="sub">Existing EMIs: ₹{{ financial.existing_monthly_emi|inr }}</div>
   </div>
   <div class="fin-card">
     <div class="k">Monthly EMI Load (FOIR)</div>
@@ -426,8 +427,8 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
   </div>
   <div class="fin-card">
     <div class="k">Est. Cash in Account (After Fees)</div>
-    <div class="v" style="font-size:17px;">₹{{ financial.net_disbursal_min|floatformat:0 }}–₹{{ financial.net_disbursal_max|floatformat:0 }}</div>
-    <div class="sub">Est. Processing Fee+GST: ₹{{ financial.processing_fee_min|floatformat:0 }}–₹{{ financial.processing_fee_max|floatformat:0 }}</div>
+    <div class="v" style="font-size:17px;">₹{{ financial.net_disbursal_min|inr }}–₹{{ financial.net_disbursal_max|inr }}</div>
+    <div class="sub">Est. Processing Fee+GST: ₹{{ financial.processing_fee_min|inr }}–₹{{ financial.processing_fee_max|inr }}</div>
   </div>
 </div>
 
@@ -449,8 +450,8 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
         {% for t in financial.tenure_comparison %}
         <tr {% if t.is_selected %}style="background:rgba(201,168,76,.08);"{% endif %}>
           <td>{{ t.years }} Years ({{ t.months }} months)</td>
-          <td style="font-weight:700; color:var(--gold);">₹{{ t.emi|floatformat:0 }}/mo</td>
-          <td>₹{{ t.total_interest|floatformat:0 }}</td>
+          <td style="font-weight:700; color:var(--gold);">₹{{ t.emi|inr }}/mo</td>
+          <td>₹{{ t.total_interest|inr }}</td>
           <td>{% if t.is_selected %}<span class="pill pill-ok">Selected</span>{% else %}<span style="font-size:12px; color:var(--fog);">Alternative</span>{% endif %}</td>
         </tr>
         {% endfor %}
@@ -482,7 +483,7 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
       </div>
       <div class="vc-stat">
         <div class="n">{{ result_one.roc_auc }}%</div>
-        <div class="l">Model ROC-AUC</div>
+        <div class="l">Model Track Record</div>
       </div>
       <div class="vc-stat">
         <div class="n">{{ result_one.latency_ms }}ms</div>
@@ -494,10 +495,10 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
   <div class="info-card">
     <div class="info-title">Your Application Summary</div>
     <div class="info-row"><span class="k">Loan Purpose</span><span class="v">{{ application.loan_purpose }}</span></div>
-    <div class="info-row"><span class="k">Loan Amount</span><span class="v">₹{{ application.loan_amount_lakhs }} Lakh (₹{{ application.loan_amount_thousands }}K)</span></div>
+    <div class="info-row"><span class="k">Loan Amount</span><span class="v">₹{{ application.loan_amount_inr|inr }} ({{ application.loan_amount_lakhs }} Lakh)</span></div>
     <div class="info-row"><span class="k">Tenure</span><span class="v">{{ application.loan_term_months }} months</span></div>
-    <div class="info-row"><span class="k">Applicant Income</span><span class="v">₹{{ application.applicant_income|floatformat:0 }}/mo</span></div>
-    <div class="info-row"><span class="k">Existing EMIs</span><span class="v">₹{{ application.existing_monthly_emi|floatformat:0 }}/mo</span></div>
+    <div class="info-row"><span class="k">Applicant Income</span><span class="v">₹{{ application.applicant_income|inr }}/mo</span></div>
+    <div class="info-row"><span class="k">Existing EMIs</span><span class="v">₹{{ application.existing_monthly_emi|inr }}/mo</span></div>
     <div class="info-row"><span class="k">Credit Profile</span><span class="v">{{ application.credit_history }}{% if application.cibil_score %} (CIBIL {{ application.cibil_score }}){% endif %}</span></div>
     <div class="info-row"><span class="k">Employment / Area</span><span class="v">{% if application.self_employed == "Yes" %}Self Employed{% else %}Salaried{% endif %} · {{ application.property_area }}</span></div>
   </div>
@@ -567,7 +568,7 @@ tbody td:first-child { font-weight: 600; color: var(--paper); }
             {% if cf.probability_gain_pct > 0 %} (+{{ cf.probability_gain_pct }}% prob){% endif %}
           </div>
         </div>
-        <div class="cf-desc">{{ cf.rationale }} · New EMI: ₹{{ cf.new_estimated_emi|floatformat:0 }} (FOIR {{ cf.new_foir_pct }}%).</div>
+        <div class="cf-desc">{{ cf.rationale }} · New EMI: ₹{{ cf.new_estimated_emi|inr }} (EMI Load {{ cf.new_foir_pct }}%).</div>
       </div>
     {% empty %}
       <div style="font-size:13px; color:var(--green);">Your financial profile is already well-optimized across matching lenders.</div>
@@ -983,12 +984,13 @@ function downloadPDF() {
   y = 44;
 
   const fin = reportData.financial_summary || {};
+  const fmt = n => Math.round(Number(n) || 0).toLocaleString('en-IN');
   doc.setFillColor(24, 24, 34);
   doc.rect(margin, y, W - margin*2, 24, 'F');
   doc.setTextColor(201, 168, 76); doc.setFontSize(11);
-  doc.text(`Affordability: Est. EMI Rs ${Math.round(fin.estimated_emi || 0)} | Total FOIR ${fin.foir_pct || 0}% (${fin.foir_status || ''})`, margin + 6, y + 9);
+  doc.text(`Affordability: Est. EMI Rs ${fmt(fin.estimated_emi)} | Total EMI Load ${fin.foir_pct || 0}% (${fin.foir_status || ''})`, margin + 6, y + 9);
   doc.setTextColor(220, 220, 220); doc.setFontSize(8.5);
-  doc.text(`Est. Processing Fee (+GST): Rs ${Math.round(fin.processing_fee_min || 0)} - Rs ${Math.round(fin.processing_fee_max || 0)} | Total Interest: Rs ${Math.round(fin.total_interest || 0)}`, margin + 6, y + 17);
+  doc.text(`Est. Processing Fee (+GST): Rs ${fmt(fin.processing_fee_min)} - Rs ${fmt(fin.processing_fee_max)} | Total Interest: Rs ${fmt(fin.total_interest)}`, margin + 6, y + 17);
   y += 32;
 
   if (reportData.mode === 'single') {

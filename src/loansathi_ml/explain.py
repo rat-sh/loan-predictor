@@ -154,9 +154,10 @@ def generate_counterfactuals(
     # 2. Reduce loan amount by 25%
     reduced_loan = round(max(10.0, payload.loan_amount_thousands * 0.75), 1)
     if reduced_loan < payload.loan_amount_thousands:
+        reduced_inr = round(reduced_loan * 1000.0)
         scenarios.append(
             (
-                f"Reduce Loan Amount by 25% (to ₹{reduced_loan:,.0f}K)",
+                f"Reduce Loan Amount by 25% (to ₹{reduced_inr:,})",
                 "Lowers monthly EMI burden and improves Debt-to-Income (FOIR)",
                 payload.model_copy(update={"loan_amount_thousands": reduced_loan}),
             )

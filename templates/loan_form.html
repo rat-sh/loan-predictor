@@ -373,17 +373,17 @@ nav {
         <div class="grid2">
           <div class="field">
             <label>Your Monthly Income (₹)</label>
-            <input type="number" id="appIncomeInput" name="applicant_income" required min="1" step="500" value="{{ form_values.applicant_income|default:'65000' }}" placeholder="e.g. 65000">
+            <input type="text" inputmode="numeric" id="appIncomeInput" name="applicant_income" required value="{{ form_values.applicant_income|default:'' }}" placeholder="e.g. 65,000">
             <div class="helper">Net take-home salary or monthly business surplus</div>
           </div>
           <div class="field">
             <label>Co-applicant Income (₹ / month)</label>
-            <input type="number" id="coIncomeInput" name="coapplicant_income" min="0" step="500" value="{{ form_values.coapplicant_income|default:'0' }}" placeholder="e.g. 0">
-            <div class="helper">Spouse or parent income (optional)</div>
+            <input type="text" inputmode="numeric" id="coIncomeInput" name="coapplicant_income" value="{{ form_values.coapplicant_income|default:'' }}" placeholder="e.g. 20,000 (or leave blank)">
+            <div class="helper">Spouse or parent monthly income (optional)</div>
           </div>
           <div class="field">
             <label>Existing Monthly EMIs (₹ / month)</label>
-            <input type="number" id="existingEmiInput" name="existing_monthly_emi" min="0" step="500" value="{{ form_values.existing_monthly_emi|default:'0' }}" placeholder="e.g. 0">
+            <input type="text" inputmode="numeric" id="existingEmiInput" name="existing_monthly_emi" value="{{ form_values.existing_monthly_emi|default:'' }}" placeholder="e.g. 5,000 (or 0)">
             <div class="helper">Ongoing car, personal, or credit card EMIs</div>
           </div>
           <div class="field">
@@ -397,18 +397,18 @@ nav {
           </div>
 
           <div class="field" style="grid-column: span 2;">
-            <label>Loan Amount Needed (in ₹ Lakhs — e.g. 15 = ₹15,00,000)</label>
-            <input type="number" id="loanLakhsInput" name="loan_amount_lakhs" required min="0.1" step="0.1" value="{{ form_values.loan_amount_lakhs|default:'15' }}" placeholder="e.g. 15">
-            <input type="hidden" id="loanThousandsInput" name="loan_amount" value="{{ form_values.loan_amount|default:'1500' }}">
+            <label>Loan Amount Needed (₹ in full Rupees)</label>
+            <input type="text" inputmode="numeric" id="loanInrInput" name="loan_amount_inr" required value="{{ form_values.loan_amount_inr|default:'' }}" placeholder="e.g. 15,00,000">
+            <input type="hidden" id="loanThousandsInput" name="loan_amount" value="{{ form_values.loan_amount|default:'' }}">
             <div class="chip-row">
-              <button type="button" class="amt-chip" onclick="setLakhs(2)">₹2L</button>
-              <button type="button" class="amt-chip" onclick="setLakhs(5)">₹5L</button>
-              <button type="button" class="amt-chip" onclick="setLakhs(10)">₹10L</button>
-              <button type="button" class="amt-chip" onclick="setLakhs(15)">₹15L</button>
-              <button type="button" class="amt-chip" onclick="setLakhs(25)">₹25L</button>
-              <button type="button" class="amt-chip" onclick="setLakhs(50)">₹50L</button>
+              <button type="button" class="amt-chip" onclick="setLoanInr(200000)">₹2,00,000</button>
+              <button type="button" class="amt-chip" onclick="setLoanInr(500000)">₹5,00,000</button>
+              <button type="button" class="amt-chip" onclick="setLoanInr(1000000)">₹10,00,000</button>
+              <button type="button" class="amt-chip" onclick="setLoanInr(1500000)">₹15,00,000</button>
+              <button type="button" class="amt-chip" onclick="setLoanInr(2500000)">₹25,00,000</button>
+              <button type="button" class="amt-chip" onclick="setLoanInr(5000000)">₹50,00,000</button>
             </div>
-            <div id="loanAmtHint" style="font-size:11.5px; color:var(--gold); margin-top:6px;"></div>
+            <div id="loanAmtHint" style="font-size:12px; color:var(--gold); margin-top:6px;">Type full amount (commas are added automatically as you type)</div>
           </div>
 
           <div class="field">
@@ -481,23 +481,35 @@ const appIncEl = document.getElementById('appIncomeInput');
 const coIncEl = document.getElementById('coIncomeInput');
 const exEmiEl = document.getElementById('existingEmiInput');
 const purposeEl = document.getElementById('purposeInput');
-const lakhsEl = document.getElementById('loanLakhsInput');
+const loanInrEl = document.getElementById('loanInrInput');
 const thousandsEl = document.getElementById('loanThousandsInput');
 const termEl = document.getElementById('termInput');
 const cibilEl = document.getElementById('cibilInput');
 const creditEl = document.getElementById('creditHistorySelect');
 const hintEl = document.getElementById('loanAmtHint');
 
-// Sync initial Lakhs if thousands was populated from server error state
-if (thousandsEl && lakhsEl && thousandsEl.value) {
-  const k = parseFloat(thousandsEl.value);
+function parseInr(val) {
+  const digits = String(val || '').replace(/[^0-9]/g, '');
+  return digits ? parseInt(digits, 10) : 0;
+}
+
+function formatInrInput(el) {
+  if (!el) return;
+  const digits = String(el.value || '').replace(/[^0-9]/g, '');
+  el.value = digits ? parseInt(digits, 10).toLocaleString('en-IN') : '';
+}
+
+// Re-hydrate formatted values if page re-rendered after validation error
+[appIncEl, coIncEl, exEmiEl, loanInrEl].forEach(formatInrInput);
+if (thousandsEl && loanInrEl && !loanInrEl.value && thousandsEl.value) {
+  const k = parseFloat(String(thousandsEl.value).replace(/,/g, ''));
   if (!isNaN(k) && k > 0) {
-    lakhsEl.value = (k / 100).toFixed(k % 100 === 0 ? 0 : 2);
+    loanInrEl.value = Math.round(k * 1000).toLocaleString('en-IN');
   }
 }
 
-function setLakhs(val) {
-  lakhsEl.value = val;
+function setLoanInr(amount) {
+  loanInrEl.value = amount.toLocaleString('en-IN');
   updatePreview();
 }
 
@@ -510,32 +522,50 @@ function calcEmi(principalInr, annualRate, months) {
 }
 
 function updatePreview() {
-  const lakhs = Math.max(0, parseFloat(lakhsEl.value) || 0);
-  const thousands = Math.round(lakhs * 100 * 100) / 100;
-  thousandsEl.value = thousands > 0 ? thousands : '';
-  const principalInr = lakhs * 100000;
+  const principalInr = parseInr(loanInrEl.value);
+  const thousands = principalInr > 0 ? Math.round((principalInr / 1000) * 100) / 100 : '';
+  thousandsEl.value = thousands;
 
-  if (principalInr >= 10000000) hintEl.textContent = `Exact Principal: ₹${(principalInr / 10000000).toFixed(2)} Crore (${thousands.toLocaleString('en-IN')}K)`;
-  else if (principalInr > 0) hintEl.textContent = `Exact Principal: ₹${principalInr.toLocaleString('en-IN')} (${thousands.toLocaleString('en-IN')}K)`;
-  else hintEl.textContent = '';
+  if (principalInr >= 10000000) {
+    hintEl.textContent = `= ₹${(principalInr / 10000000).toFixed(2)} Crore`;
+  } else if (principalInr >= 100000) {
+    hintEl.textContent = `= ₹${(principalInr / 100000).toFixed(2)} Lakh`;
+  } else if (principalInr >= 1000) {
+    hintEl.textContent = `= ₹${(principalInr / 1000).toFixed(1)} Thousand`;
+  } else if (principalInr > 0) {
+    hintEl.textContent = `= ₹${principalInr.toLocaleString('en-IN')}`;
+  } else {
+    hintEl.textContent = 'Type full amount (commas are added automatically as you type)';
+  }
 
-  const totalInc = (parseFloat(appIncEl.value) || 0) + (parseFloat(coIncEl.value) || 0);
-  const exEmi = parseFloat(exEmiEl.value) || 0;
+  const totalInc = parseInr(appIncEl.value) + parseInr(coIncEl.value);
+  const exEmi = parseInr(exEmiEl.value);
   const months = parseInt(termEl.value, 10) || 240;
   const rate = PURPOSE_RATES[purposeEl.value] || 10.5;
   const newEmi = calcEmi(principalInr, rate, months);
   const totalEmi = newEmi + exEmi;
-  const foirPct = totalInc > 0 ? (totalEmi / totalInc) * 100 : 100;
   const safeCap = Math.max(0, 0.45 * totalInc - exEmi);
 
   document.getElementById('liveEmi').textContent = '₹' + Math.round(newEmi).toLocaleString('en-IN');
-  document.getElementById('liveFoir').textContent = Math.min(999, foirPct).toFixed(1) + '%';
   document.getElementById('liveSafeCap').textContent = '₹' + Math.round(safeCap).toLocaleString('en-IN');
   document.getElementById('liveRate').textContent = rate.toFixed(2) + '%';
 
   const badge = document.getElementById('liveFoirBadge');
   const bar = document.getElementById('foirBar');
   const advice = document.getElementById('liveAdvice');
+
+  if (totalInc <= 0 && principalInr <= 0) {
+    document.getElementById('liveFoir').textContent = '0%';
+    badge.textContent = 'Ready to Check';
+    badge.className = 'live-status status-ok';
+    bar.style.width = '4%';
+    bar.style.background = 'var(--gold)';
+    advice.textContent = 'Enter your monthly income and loan amount to see your live EMI & debt load.';
+    return;
+  }
+
+  const foirPct = totalInc > 0 ? (totalEmi / totalInc) * 100 : 100;
+  document.getElementById('liveFoir').textContent = Math.min(999, foirPct).toFixed(1) + '%';
   bar.style.width = Math.min(100, Math.max(4, foirPct)) + '%';
 
   if (foirPct <= 40) {
@@ -556,8 +586,15 @@ function updatePreview() {
   }
 }
 
-[appIncEl, coIncEl, exEmiEl, purposeEl, lakhsEl, termEl].forEach(el => {
-  if (el) el.addEventListener('input', updatePreview);
+[appIncEl, coIncEl, exEmiEl, loanInrEl].forEach(el => {
+  if (el) {
+    el.addEventListener('input', () => {
+      formatInrInput(el);
+      updatePreview();
+    });
+  }
+});
+[purposeEl, termEl].forEach(el => {
   if (el) el.addEventListener('change', updatePreview);
 });
 
@@ -576,11 +613,11 @@ function applyCibilBand(val) {
 
 function applyPreset(name) {
   const presets = {
-    salaried_home: { gender: 'Male', married: 'Yes', dependents: '1', education: 'Graduate', self: 'No', area: 'Urban', app: 75000, co: 20000, ex: 0, purpose: 'Home', lakhs: 15, term: '240', cibil: 765, ch: '1.0' },
-    msme_owner:    { gender: 'Male', married: 'Yes', dependents: '2', education: 'Graduate', self: 'Yes', area: 'Semiurban', app: 55000, co: 0, ex: 4000, purpose: 'MSME', lakhs: 6, term: '60', cibil: 720, ch: '1.0' },
-    student_edu:   { gender: 'Female', married: 'No', dependents: '0', education: 'Graduate', self: 'No', area: 'Urban', app: 30000, co: 45000, ex: 0, purpose: 'Education', lakhs: 10, term: '120', cibil: 740, ch: '1.0' },
-    rural_agri:    { gender: 'Male', married: 'Yes', dependents: '3+', education: 'Not Graduate', self: 'Yes', area: 'Rural', app: 28000, co: 10000, ex: 0, purpose: 'Agriculture', lakhs: 3, term: '60', cibil: 710, ch: '1.0' },
-    tight_cibil:   { gender: 'Male', married: 'No', dependents: '1', education: 'Graduate', self: 'No', area: 'Semiurban', app: 35000, co: 0, ex: 12000, purpose: 'Personal', lakhs: 8, term: '60', cibil: 590, ch: '0.0' },
+    salaried_home: { gender: 'Male', married: 'Yes', dependents: '1', education: 'Graduate', self: 'No', area: 'Urban', app: 75000, co: 20000, ex: 0, purpose: 'Home', inr: 1500000, term: '240', cibil: 765, ch: '1.0' },
+    msme_owner:    { gender: 'Male', married: 'Yes', dependents: '2', education: 'Graduate', self: 'Yes', area: 'Semiurban', app: 55000, co: 0, ex: 4000, purpose: 'MSME', inr: 600000, term: '60', cibil: 720, ch: '1.0' },
+    student_edu:   { gender: 'Female', married: 'No', dependents: '0', education: 'Graduate', self: 'No', area: 'Urban', app: 30000, co: 45000, ex: 0, purpose: 'Education', inr: 1000000, term: '120', cibil: 740, ch: '1.0' },
+    rural_agri:    { gender: 'Male', married: 'Yes', dependents: '3+', education: 'Not Graduate', self: 'Yes', area: 'Rural', app: 28000, co: 10000, ex: 0, purpose: 'Agriculture', inr: 300000, term: '60', cibil: 710, ch: '1.0' },
+    tight_cibil:   { gender: 'Male', married: 'No', dependents: '1', education: 'Graduate', self: 'No', area: 'Semiurban', app: 35000, co: 0, ex: 12000, purpose: 'Personal', inr: 800000, term: '60', cibil: 590, ch: '0.0' },
   };
   const p = presets[name];
   if (!p) return;
@@ -590,11 +627,11 @@ function applyPreset(name) {
   document.getElementById('educationInput').value = p.education;
   document.getElementById('selfEmployedInput').value = p.self;
   document.getElementById('areaInput').value = p.area;
-  appIncEl.value = p.app;
-  coIncEl.value = p.co;
-  exEmiEl.value = p.ex;
+  appIncEl.value = p.app.toLocaleString('en-IN');
+  coIncEl.value = p.co ? p.co.toLocaleString('en-IN') : '';
+  exEmiEl.value = p.ex ? p.ex.toLocaleString('en-IN') : '';
   purposeEl.value = p.purpose;
-  lakhsEl.value = p.lakhs;
+  loanInrEl.value = p.inr.toLocaleString('en-IN');
   termEl.value = p.term;
   document.getElementById('cibilBandSelect').value = p.cibil >= 750 ? '760' : p.cibil >= 700 ? '720' : p.cibil >= 650 ? '675' : '590';
   applyCibilBand(document.getElementById('cibilBandSelect').value);

@@ -147,3 +147,12 @@ def test_citizen_shield_schemes_and_kfs() -> None:
     assert len(shield["questions_for_manager"]) >= 5
     assert len(fin["tenure_comparison"]) >= 2
     assert float(fin["net_disbursal_max"]) <= float(msme.loan_amount_thousands) * 1000.0
+
+
+def test_indian_comma_template_filter() -> None:
+    from myapp.templatetags.indian_format import format_inr
+
+    assert format_inr(1500000) == "15,00,000"
+    assert format_inr("65,000") == "65,000"
+    assert format_inr(500) == "500"
+    assert format_inr(12500000) == "1,25,00,000"
