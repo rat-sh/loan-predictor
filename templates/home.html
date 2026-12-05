@@ -11,7 +11,7 @@
   --paper: #f5f0e8;
   --gold:  #c9a84c;
   --gold2: #e8c96a;
-  --fog:   #8a8a8a;
+  --fog:   #aba59b;
   --dim:   rgba(245,240,232,.06);
 }
 
@@ -336,80 +336,79 @@ footer {
 <!-- NAV -->
 <nav>
   <div class="nav-logo">LoanSathi</div>
-  <a href="/loan/" class="nav-link">Check My Loan &rarr; </a>
+  <div style="display:flex; gap:10px; align-items:center;">
+    <a href="/api/docs" class="nav-link" style="border-color:rgba(255,255,255,.15);">API Docs</a>
+    <a href="/loan/" class="nav-link">Check My Loan &rarr;</a>
+  </div>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
   <div class="hero-glow"></div>
-  <div class="hero-tag"><div class="dot"></div> AI-Powered Loan Intelligence</div>
+  <div class="hero-tag"><div class="dot"></div> Free · Private · Zero CIBIL Score Impact</div>
   <h1>
     Know Which<br>
     <span class="gold">Banks</span> Will<br>
     <span class="outline">Say Yes</span>
   </h1>
-  <p>Submit one application. Our machine learning engine checks 57 Indian banks instantly and tells you exactly where you'll get approved.</p>
+  <p>Check 57 Indian banks in one safe pre-check—no phone number, no PAN, and zero spam calls. See your real EMI burden, top bank matches, and hidden loan terms before signing anything.</p>
   <div class="cta-row">
-    <a href="/loan/" class="btn-cta solid">Check My Loan &rarr; </a>
-    <a href="#how" class="btn-cta ghost">How it works</a>
+    <a href="/loan/" class="btn-cta solid">Check My Eligibility Safely &rarr;</a>
+    <a href="#how" class="btn-cta ghost">See How It Protects You</a>
   </div>
 </div>
 
 <!-- STATS -->
 <div class="stats-bar">
-  <div class="sitem"><div class="n">57</div><div class="l">Banks Covered</div></div>
-  <div class="sitem"><div class="n">~92%</div><div class="l">Model Accuracy</div></div>
-  <div class="sitem"><div class="n">7</div><div class="l">ML Algorithms</div></div>
-  <div class="sitem"><div class="n">&lt;2s</div><div class="l">Prediction Time</div></div>
+  <div class="sitem"><div class="n">{{ bank_count }}</div><div class="l">Indian Banks</div></div>
+  <div class="sitem"><div class="n">0</div><div class="l">CIBIL Inquiries</div></div>
+  <div class="sitem"><div class="n">{{ mean_roc_auc_pct }}%</div><div class="l">Validation Score</div></div>
+  <div class="sitem"><div class="n">No Spam</div><div class="l">No Phone or PAN Asked</div></div>
 </div>
 
 <!-- HOW IT WORKS -->
 <div class="section" id="how">
-  <div class="section-tag">How it works</div>
-  <div class="section-title">Three steps to<br>your answer</div>
+  <div class="section-tag">Before You Visit Any Bank</div>
+  <div class="section-title">Three steps to<br>apply with clarity</div>
   <div class="steps-grid">
     <div class="step-card">
       <div class="num">01</div>
-      <h3>Fill Your Details</h3>
-      <p>Enter your income, loan amount, credit history and personal details. Takes less than 2 minutes.</p>
+      <h3>Enter Simple Details</h3>
+      <p>Share your income, existing EMIs, and loan amount in ₹ Lakhs. No phone number, Aadhaar, or PAN required—your privacy stays 100% intact.</p>
     </div>
     <div class="step-card">
       <div class="num">02</div>
-      <h3>AI Runs the Check</h3>
-      <p>Our Random Forest model — trained on 57,000+ real loan records — predicts your outcome at each bank.</p>
+      <h3>See Real Matches &amp; Costs</h3>
+      <p>Our AI checks 57 banks, removes corporate/non-retail mismatches, calculates your monthly EMI load, and shows your Top 3 best-fit banks.</p>
     </div>
     <div class="step-card">
       <div class="num">03</div>
-      <h3>See Your Results</h3>
-      <p>Get a ranked list of banks that will approve your loan, complete with confidence scores.</p>
+      <h3>Prepare Terms &amp; Documents</h3>
+      <p>Get plain-English reasons for approval/rejection, ways to boost odds, RBI Key Facts Statement rights, and a branch-ready document checklist.</p>
     </div>
   </div>
 </div>
 
 <!-- FEATURES -->
 <div class="section" style="padding-top: 0">
-  <div class="section-tag">Features</div>
-  <div class="section-title">Everything you<br>need to know</div>
+  <div class="section-tag">Citizen-First Protection</div>
+  <div class="section-title">Solving what borrowers<br>actually suffer</div>
   <div class="features-grid">
     <div class="feat-card">
-      
-      <h4>57 Indian Banks</h4>
-      <p>Covers public, private, small finance, and foreign banks operating in India — from SBI to Yes Bank.</p>
+      <h4>CIBIL Hard-Inquiry Shield</h4>
+      <p>Blindly applying across 6+ banks damages your CIBIL score. Pre-screen 57 banks safely with zero bureau impact and focus on your Top 2–3 matches.</p>
     </div>
     <div class="feat-card">
-      
-      <h4>Instant Prediction</h4>
-      <p>Results in under 2 seconds. No waiting, no forms to mail, no bank visits required.</p>
+      <h4>Real FOIR &amp; Existing EMI Check</h4>
+      <p>Banks reject even 800-CIBIL applicants if existing + new EMIs cross 45%–50% of income. See your live EMI burden and safe loan ceiling upfront.</p>
     </div>
     <div class="feat-card">
-      
-      <h4>Confidence Score</h4>
-      <p>Each result comes with a confidence percentage so you know how strong your approval chances are.</p>
+      <h4>SHAP Reasons &amp; What-If Fixes</h4>
+      <p>No more silent "rejected by policy" SMSes. Inspect exact SHAP risk drivers and simulate reducing loan size, extending tenure, or adding a co-applicant.</p>
     </div>
     <div class="feat-card">
-      
-      <h4>Private & Secure</h4>
-      <p>Your data never leaves this server. No accounts, no tracking, no data stored anywhere.</p>
+      <h4>RBI KFS Rights &amp; Govt Schemes</h4>
+      <p>Learn your RBI Key Facts Statement (APR, cooling-off, zero hidden fees) rights, tailored KYC document checklist, and MUDRA / KCC / PMAY alternatives.</p>
     </div>
   </div>
 </div>
